@@ -1,0 +1,10 @@
+# API server (enough to run with the dummy provider and the tests)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+python-dotenv>=1.0
+numpy>=1.24
+scipy>=1.11
+soundfile>=0.12
+pydantic>=2.5
+huggingface_hub>=0.23

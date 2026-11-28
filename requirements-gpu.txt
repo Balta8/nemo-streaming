@@ -1,0 +1,8 @@
+# Model runtime (CUDA GPU). Install after requirements.txt.
+-r requirements.txt
+torch
+torchaudio
+Cython
+packaging
+nemo_toolkit[asr] @ git+https://github.com/NVIDIA/NeMo.git@main
+nvidia-ml-py

@@ -1,0 +1,15 @@
+{
+  "default": "arabic",
+  "preload": ["arabic"],
+  "hide_internals": true,
+  "providers": [
+    {
+      "id": "arabic",
+      "type": "nemotron",
+      "title": "Arabic",
+      "description": "Arabic speech-to-text: MSA and dialects, English kept in Latin letters.",
+      "model": "hf://ahmedbalta/arabic-asr-streaming-v3/model.nemo",
+      "options": {"att_context": "56,3", "lang": "auto", "endpoint_silence_ms": 500}
+    }
+  ]
+}

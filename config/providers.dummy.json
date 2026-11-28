@@ -1,0 +1,8 @@
+{
+  "default": "dummy",
+  "hide_internals": true,
+  "providers": [
+    {"id": "dummy", "type": "dummy", "title": "Demo (no model)",
+     "description": "Fixed words, no GPU. For trying the API and UI.", "model": "-"}
+  ]
+}

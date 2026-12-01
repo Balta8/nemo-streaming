@@ -36,9 +36,9 @@ from typing import Callable, Awaitable, Deque, Dict, List, Optional
 
 import numpy as np
 
-from stt_service.core.audio import int16_to_float32, resample
-from stt_service.core.metrics import metrics
-from stt_service.core.vad import StatefulVAD
+from speech_service.core.audio import int16_to_float32, resample
+from speech_service.core.metrics import metrics
+from speech_service.core.vad import StatefulVAD
 
 logger = logging.getLogger(__name__)
 

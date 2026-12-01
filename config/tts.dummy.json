@@ -1,0 +1,10 @@
+{
+  "default": "demo",
+  "hide_internals": true,
+  "providers": [
+    {"id": "demo", "type": "dummy", "title": "Demo (no model)", "model": "-",
+     "description": "A soft tone per word, no GPU. For trying the API and UI.",
+     "options": {"voices": [{"id": "demo", "title": "Demo voice", "default": true},
+                            {"id": "demo2", "title": "Second demo voice"}]}}
+  ]
+}

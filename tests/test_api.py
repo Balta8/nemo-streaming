@@ -24,7 +24,7 @@ import soundfile as sf  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 from starlette.websockets import WebSocketDisconnect  # noqa: E402
 
-from stt_service.main import app  # noqa: E402
+from speech_service.main import app  # noqa: E402
 
 KEY = {"Authorization": "Bearer test-key"}
 

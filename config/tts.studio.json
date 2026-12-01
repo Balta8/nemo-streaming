@@ -1,0 +1,54 @@
+{
+  "default": "sada-bot",
+  "preload": ["sada-bot", "sada-company", "habibi-bot"],
+  "hide_internals": true,
+  "providers": [
+    {
+      "id": "sada-bot",
+      "type": "supertonic",
+      "title": "صدى · صوت الـ bot",
+      "description": "Supertonic 3, Arabic fine-tune on 11.3 h of the bot voice incl. the numbers / EBLA / real-estate hour (29 Nov); emotions and event tags.",
+      "model": "modal://supertonic-ar/best/2026-11-29-bot",
+      "options": {
+        "root": "/tts",
+        "ttl": "best/2026-11-29-bot/ttl.safetensors",
+        "vocoder": "best/2026-11-29-bot/vocoder.safetensors",
+        "voices": [
+          {"id": "bot", "title": "صوت الـ bot", "kind": "trained", "style": "best/2026-11-29-bot/voice_style.json", "default": true}
+        ]
+      }
+    },
+    {
+      "id": "sada-company",
+      "type": "supertonic",
+      "title": "صدى · صوت الشركة",
+      "description": "Same recipe on 11.3 h of the bot data converted to the company voice, natural pauses (29 Nov, v2); bot vocoder.",
+      "model": "modal://supertonic-ar/best/2026-11-29-company-v2",
+      "options": {
+        "root": "/tts",
+        "ttl": "best/2026-11-29-company-v2/ttl.safetensors",
+        "vocoder": "best/2026-11-29-company-v2/vocoder.safetensors",
+        "voices": [
+          {"id": "company", "title": "صوت الشركة", "kind": "trained", "style": "best/2026-11-29-company-v2/voice_style.json", "default": true}
+        ]
+      }
+    },
+    {
+      "id": "habibi-bot",
+      "type": "habibi",
+      "title": "Habibi · صوت الـ bot",
+      "description": "Habibi-TTS (F5-TTS, MSA) fine-tuned on the bot voice with tags (28-29 Nov); speed 0.9.",
+      "model": "modal://supertonic-ar/habibi",
+      "options": {
+        "root": "/tts",
+        "ckpt": "habibi/model.safetensors",
+        "vocab": "habibi/vocab.txt",
+        "tags": "habibi/tags.json",
+        "base_speed": 0.9,
+        "voices": [
+          {"id": "bot", "title": "صوت الـ bot", "ref_audio": "habibi/ref.wav", "ref_text": "habibi/ref.txt", "default": true}
+        ]
+      }
+    }
+  ]
+}

@@ -28,12 +28,12 @@ from fastapi import APIRouter, Depends, File, Form, Query, Request, UploadFile, 
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import PlainTextResponse
 
-from stt_service.config import settings
-from stt_service.core.audio import SR, AudioError, decode_file
-from stt_service.core.metrics import metrics
-from stt_service.stt.files import file_transcriber, to_srt, to_vtt
-from stt_service.stt.registry import ID_RE, ProviderNotFound, registry
-from stt_service.stt.types import ProviderInfo
+from speech_service.config import settings
+from speech_service.core.audio import SR, AudioError, decode_file
+from speech_service.core.metrics import metrics
+from speech_service.stt.files import file_transcriber, to_srt, to_vtt
+from speech_service.stt.registry import ID_RE, ProviderNotFound, registry
+from speech_service.stt.types import ProviderInfo
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -77,8 +77,11 @@ async def get_provider(pid: Optional[str]):
 # ───────────────────────────── routes ─────────────────────────────
 @router.get("/health")
 async def health():
+    from speech_service.tts.registry import tts_registry
     return {"status": "ok", "default_provider": registry.default_id,
             "providers": {p.id: {"loaded": p.loaded} for p in registry.all()},
+            "tts": {"enabled": tts_registry.enabled, "default_provider": tts_registry.default_id,
+                    "providers": {p.id: {"loaded": p.loaded} for p in tts_registry.all()}},
             "auth": bool(settings.api_keys), "metrics": metrics.snapshot()}
 
 

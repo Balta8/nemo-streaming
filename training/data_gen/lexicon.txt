@@ -1,0 +1,134 @@
+# kind|term|replacement
+#
+# kinds:
+#   spell     - wrong/variant spelling -> canonical spelling. Applied to the TRAINING text too.
+#   place     - place name; pronunciation hint for the teacher bot only. Can be a slot's required_term.
+#   name      - person/family name; pronunciation hint for the teacher only.
+#   word      - common word the teacher mispronounces; pronunciation hint for the teacher only.
+#   ambiguous - also an ordinary word (e.g. العديد = "many"); applied ONLY when it is the slot's
+#               required_term, never auto-replaced elsewhere.
+# Pronunciation hints never carry MSA case endings (no final ُ ِ ٌ ٍ) so the bot doesn't read i'rab
+# inside Qatari speech. Prefixes و/ف/ب/ك/لل are matched automatically, don't add them here.
+
+# ---- spelling fixes (change the text itself) ----
+spell|لقطيقة|لقطيفية
+spell|لقطيفة|لقطيفية
+spell|أم غويلينية|أم غويلينة
+spell|جبل ثعلب|جبل ثعيلب
+spell|جبل ثعالب|جبل ثعيلب
+spell|الغنيم|الغانم
+
+# ---- places ----
+place|مشيرب|مِشِيرِبْ
+place|فريج عبد العزيز|فِريجْ عبد العزيزْ
+place|الدوحة الجديدة|الدَّوْحَة الجَدِيدَهْ
+place|الغانم|الغَانِم
+place|الرفاع|الرِّفَاع
+place|الهتمي العتيق|الهِتْميّ العَتِيقْ
+place|اسلطة|أسْلَطَة
+place|فريج بن محمود|فِريجْ بِنْ مَحْمُود
+place|روضة الخيل|رَوْضَةْ الخَيْل
+place|فريج بن درهم|فِريجْ بْن دِرْهَمْ
+place|المنصورة|المَنْصُورَهْ
+place|أم غويلينة|أُم غُوَيْلِينَه
+place|الخليفات|لخْلِيفَاتْ
+place|السد|السَّد
+place|فريج النصر|فِريجْ النصرْ
+place|المرقاب الجديد|المِرْقَاب الجَدِيد
+place|منطقة المطار|مِنْطَقَةْ المَطَار
+place|القصار|القَصَّارْ
+place|الدفنة|الدَّفْنَهْ
+place|عنيزة|عِنِيْزهْ
+place|الخليج الغربي|الخَلِيج الغَربِيْ
+place|لقطيفية|لِقْطِيفِيةْ
+place|اللؤلؤة|اللُّؤْلُؤَهْ
+place|لوسيل|لُوسِيل
+place|خرايج|خَرَايِجْ
+place|جبل ثعيلب|جَبَل ثِعِيلَبْ
+place|منتجع الخور|مُنْتَجَع الخُورْ
+place|الغرافة|الغَرَّافَة
+place|روضة راشد|رَوْضَة راشِدْ
+place|روضة عائشة|رَوْضَة عائِشَةْ
+place|طريق ام العظام|طَريق أُمّ العِظامْ
+place|سيلين|سِيلينْ
+place|النقيان|النِّقْيانْ
+place|الخرارة|الخَرّارَةْ
+place|مكينس|مَكّينِسْ
+place|العطورية|العَطُورِيَّةْ
+place|شمال الخريب|شِمال الخُرَيْبْ
+place|الخور|الخُورْ
+place|الوعب|الوَعْبْ
+place|شمال الذخيرة|شِمال الذَّخِيرَةْ
+place|الغارية|الغارِيَّةْ
+place|المفير|المُفَيْرْ
+place|المزروعة|المَزْرُوعَةْ
+place|ام الافاعي|أُمّ الأفاعِيْ
+place|الهشم|الهَشِمْ
+place|الغشامية|الغَشّامِيَّةْ
+place|عين محمد|عَيْن مُحَمَّدْ
+place|جنوب الخرايج|جَنُوب الخَرايِجْ
+place|بوسمرة|بُوسَمْرَةْ
+place|عشيرج|عُشَيْرِجْ
+place|ام الماء|أُمّ المَاءْ
+place|راس مطبخ|رَأْس مَطْبَخْ
+place|عريدة|عَرِيدَةْ
+place|المملحة|المِمْلَحَةْ
+place|ابوظلوف|أَبُوظَلُوفْ
+place|الزبارة|الزُّبَارَةْ
+place|زكريت|زِكْرِيتْ
+
+# ---- places that are also ordinary words: only when they are the slot's required_term ----
+ambiguous|العتيق|العَتِيقْ
+ambiguous|السلطة|أسْلَطَة
+ambiguous|نجمة|نَجْمَة
+ambiguous|الصنع|الصُّنْعْ
+ambiguous|الشمال|الشَّمالْ
+ambiguous|العديد|العَديدْ
+ambiguous|الريم|الرِّيمْ
+ambiguous|النوف|النَّوْفْ
+ambiguous|تملك|تَمَلُّك
+
+# ---- names ----
+name|احمد|أَحْمدْ
+name|أحمد|أَحْمدْ
+name|العبيدلي|لِعْبِيدْلِي
+name|خالد|خَالِد
+name|بن|بِنْ
+name|تميم|تَمِيم
+name|آل|آل
+name|ثاني|ثَانِي
+name|حمد|حَمَد
+name|المفدى|المُفَدَّى
+name|عبد الله|عَبْد اللَّه
+name|عبدالله|عَبْد اللَّه
+name|عبد العزيز|عَبْد العَزِيز
+name|تركي|تُرْكِي
+name|السبيعي|السَّبِيعِي
+
+# ---- common words the teacher mispronounces ----
+word|ملاك|مُلَّاك
+word|قطر|قَطَر
+word|مرحبا|مَرْحَباً
+word|أخبرني|أَخْبِرْنِي
+word|مبدئي|مَبدَئي
+word|المهندس|المُهَندِس
+word|المعتمدين|المُعْتَمَدين
+word|المدرجين|المُدْرَجين
+word|رغبت|رَغِبْتَ
+word|زيارة|زِيَارَةْ
+word|الخدمات|الْخِدْمَاتْ
+word|خدمات|خِدْمَاتْ
+word|خدمة|خِدْمَة
+word|الخدمة|الْخِدْمَة
+word|أقر|أُقِرّ
+word|الموافقة|الْمُوَافَقَة
+word|كبينة|كَبِينَة
+word|حدد|حَدِّدْ
+word|لمزيد|لِمَزِيد
+word|ترد|تَرِد
+word|مركبة|مَرْكَبَة
+word|المركبة|الْمَرْكَبَة
+word|يظهر|يُظهِر
+word|الاطلاع|الِاطِّلَاع
+word|محددة|مُحَدَّدَة
+word|مساعدتك|مُسَاعَدَتِك

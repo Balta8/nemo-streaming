@@ -1,0 +1,20 @@
+# Extra pronunciation hints for the focus hour (generate_focus.py merges this with lexicon.txt).
+# Same format and rules as lexicon.txt: kind|term|replacement, no final MSA case endings.
+# Hints only change teacher_text (what the bot reads); train_text stays undiacritized.
+
+# ---- ownership / real estate (التَّمَلُّك confirmed by ear 2026-11-29) ----
+word|التملك|التَّمَلُّك
+word|يتملك|يَتَمَلَّك
+word|امتلاك|امْتِلاك
+word|ممتلكات|مُمْتَلَكات
+word|الملكية|المِلْكِيَّة
+word|ملكية|مِلْكِيَّة
+word|العقاري|العَقارِي
+word|العقارية|العَقارِيَّة
+word|عقار|عَقار
+word|عقارات|عَقارات
+
+# ---- numbers our model got wrong ----
+word|تسعة|تِسْعَة
+word|عشرة|عَشَرَة
+word|تسعين|تِسْعِين

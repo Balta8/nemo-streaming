@@ -25,7 +25,7 @@ from typing import Any, Awaitable, Callable, Dict, Optional
 
 import numpy as np
 
-from stt_service.stt.types import Capabilities, ProviderInfo
+from speech_service.stt.types import Capabilities, ProviderInfo
 
 Send = Callable[[dict], Awaitable[None]]
 

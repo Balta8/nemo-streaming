@@ -1,0 +1,47 @@
+{
+  "default": "sada-1127",
+  "preload": ["sada-1127"],
+  "hide_internals": true,
+  "providers": [
+    {
+      "id": "sada-1127",
+      "type": "supertonic",
+      "title": "Sada · 27 Nov",
+      "description": "Supertonic 3, Arabic fine-tune on 4.5 h of the bot voice; emotions and event tags.",
+      "model": "modal://supertonic-ar/best/2026-11-27",
+      "options": {
+        "root": "/tts",
+        "ttl": "best/2026-11-27/ttl.safetensors",
+        "vocoder": "best/2026-11-27/vocoder.safetensors",
+        "steps": 8,
+        "cfg": 3.0,
+        "voices": [
+          {"id": "bot", "title": "Bot voice", "kind": "trained", "style": "best/2026-11-27/voice_style.json", "default": true},
+          {"id": "F1", "title": "F1", "preset": "F1"}, {"id": "F2", "title": "F2", "preset": "F2"},
+          {"id": "F3", "title": "F3", "preset": "F3"}, {"id": "F4", "title": "F4", "preset": "F4"},
+          {"id": "F5", "title": "F5", "preset": "F5"},
+          {"id": "M1", "title": "M1", "preset": "M1"}, {"id": "M2", "title": "M2", "preset": "M2"},
+          {"id": "M3", "title": "M3", "preset": "M3"}, {"id": "M4", "title": "M4", "preset": "M4"},
+          {"id": "M5", "title": "M5", "preset": "M5"}
+        ]
+      }
+    },
+    {
+      "id": "sada-1128",
+      "type": "supertonic",
+      "title": "Sada · 28 Nov",
+      "description": "Same recipe on 10.4 h of the bot voice.",
+      "model": "modal://supertonic-ar/best/2026-11-28",
+      "options": {
+        "root": "/tts",
+        "ttl": "best/2026-11-28/ttl.safetensors",
+        "vocoder": "best/2026-11-28/vocoder.safetensors",
+        "voices": [
+          {"id": "bot", "title": "Bot voice", "kind": "trained", "style": "best/2026-11-28/voice_style.json", "default": true},
+          {"id": "F1", "title": "F1", "preset": "F1"}, {"id": "F3", "title": "F3", "preset": "F3"},
+          {"id": "M1", "title": "M1", "preset": "M1"}, {"id": "M3", "title": "M3", "preset": "M3"}
+        ]
+      }
+    }
+  ]
+}

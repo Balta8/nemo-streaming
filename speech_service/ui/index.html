@@ -2,417 +2,898 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تفريغ الكلام</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>استوديو صدى</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500&display=swap">
 <style>
-:root{
-  --bg:#f7f7f5; --card:#ffffff; --soft:#f3f3f1; --line:#ececea; --line-2:#e2e2df;
-  --text:#17181a; --muted:#7a7a76; --faint:#a3a39e; --interim:#9a9a96;
-  --ink:#111111; --on-ink:#ffffff;
-  --hl:#e8f0ff; --hl-ring:#c9dbff; --hl-text:#123a8a;
-  --accent:#2f5bd3; --seg-active:#f1f5ff;
-  --ok-bg:#eaf7ef; --ok:#1d6b3c; --ok-dot:#22a55a;
-  --idle-bg:#f1f1ef; --idle:#6f6f6b;
-  --bad-bg:#fdeeee; --bad:#a32d2d;
-  --rec:#111111; --rec-on:#d93b3b;
-  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+/* One speech studio: live STT · file STT · TTS · voices. Shared 3D pearl stage; performance under every task. */
+:root {
+  --accent-l: #0D6E6E; --accent-d: #45C1B8; --orb-a: #e3f4f2;
+  --bg: #F2F5F5; --surface: #FFFFFF; --surface-2: #F7FAFA; --ink: #142022; --muted: #5C6D6F; --faint: #91A0A2;
+  --line: #DFE6E6; --line-strong: #C8D4D4;
+  --accent: var(--accent-l); --accent-soft: color-mix(in srgb, var(--accent-l) 10%, transparent); --on-accent: #ffffff;
+  --ok: #1D7A4C; --warn: #A36500; --bad: #B3262E;
+  --f-display: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --r: 14px; --r-sm: 9px; color-scheme: light;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0f1012; --card:#17181b; --soft:#1e2024; --line:#26282d; --line-2:#2e3137;
-    --text:#ececea; --muted:#9a9b98; --faint:#6c6e72; --interim:#7c7e83;
-    --ink:#ececea; --on-ink:#111111;
-    --hl:#1c2a4a; --hl-ring:#2c4479; --hl-text:#cfe0ff;
-    --accent:#7ea2ff; --seg-active:#1a2236;
-    --ok-bg:#12291c; --ok:#7fd8a1; --ok-dot:#35c46f;
-    --idle-bg:#222428; --idle:#9a9b98;
-    --bad-bg:#2e1616; --bad:#f19b9b;
-    --rec:#ececea; --rec-on:#e5534b;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0f1012; --card:#17181b; --soft:#1e2024; --line:#26282d; --line-2:#2e3137;
-  --text:#ececea; --muted:#9a9b98; --faint:#6c6e72; --interim:#7c7e83;
-  --ink:#ececea; --on-ink:#111111;
-  --hl:#1c2a4a; --hl-ring:#2c4479; --hl-text:#cfe0ff;
-  --accent:#7ea2ff; --seg-active:#1a2236;
-  --ok-bg:#12291c; --ok:#7fd8a1; --ok-dot:#35c46f;
-  --idle-bg:#222428; --idle:#9a9b98;
-  --bad-bg:#2e1616; --bad:#f19b9b;
-  --rec:#ececea; --rec-on:#e5534b;
-}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:15px;line-height:1.6}
-button,select,input{font:inherit;color:inherit}
-button{cursor:pointer}
-.wrap{max-width:980px;margin:0 auto;padding:24px 16px 48px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.hidden{display:none!important}
-
-/* header */
-.top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.logo{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;flex:none}
-.title{font-weight:600;font-size:15px}
-.seg{display:flex;gap:2px;background:var(--soft);border-radius:10px;padding:3px;margin-inline-start:14px}
-.seg button{border:1px solid transparent;background:transparent;border-radius:8px;padding:4px 16px;font-size:13px;color:var(--muted)}
-.seg button[aria-selected=true]{background:var(--card);border-color:var(--line-2);color:var(--text)}
-.tools{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
-select,input.key{background:var(--card);border:1px solid var(--line-2);border-radius:9px;padding:6px 10px;font-size:13px;max-width:220px}
-.icon{width:34px;height:34px;border:1px solid var(--line-2);background:var(--card);border-radius:9px;display:grid;place-items:center;color:var(--muted)}
-
-/* metrics */
-.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
-.metric{background:var(--card);padding:12px 18px}
-.metric .k{font-size:11.5px;color:var(--muted);direction:ltr;text-align:right}
-.metric .v{font-size:21px;font-weight:500;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
-.metric .v small{font-size:12px;color:var(--faint);font-weight:400}
-@media (max-width:620px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* transcript */
-.transcript{padding:24px 28px;min-height:300px;max-height:56vh;overflow-y:auto;font-size:19px;line-height:2.1}
-.transcript p{margin:0 0 6px;unicode-bidi:plaintext}
-.transcript .live{color:var(--interim)}
-.w{border-radius:6px;transition:background-color .9s ease,color .9s ease,box-shadow .9s ease}
-.w.fresh{color:var(--text);background:var(--hl)}
-.w.last{color:var(--hl-text);background:var(--hl);box-shadow:0 0 0 1px var(--hl-ring);padding:1px 6px}
-.placeholder{color:var(--faint);text-align:center;padding:96px 10px;font-size:15px;line-height:1.8}
-
-/* control bar */
-.bar{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
-.rec{width:48px;height:48px;border-radius:50%;border:0;background:var(--rec);color:var(--on-ink);display:grid;place-items:center;flex:none;transition:transform .1s,background .2s}
-.rec:active{transform:scale(.95)} .rec.on{background:var(--rec-on);color:#fff} .rec:disabled{opacity:.5;cursor:wait}
-.state{display:inline-flex;align-items:center;gap:7px;font-size:13px;border-radius:999px;padding:5px 12px;background:var(--idle-bg);color:var(--idle);white-space:nowrap}
-.state i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
-.state.speaking{background:var(--ok-bg);color:var(--ok)} .state.speaking i{background:var(--ok-dot);animation:pulse 1.1s infinite}
-.state.error{background:var(--bad-bg);color:var(--bad)}
-@keyframes pulse{50%{opacity:.3}}
-canvas.wave{flex:1;min-width:100px;height:30px}
-.clock{font-family:var(--mono);font-size:13px;color:var(--muted)}
-.ghost{border:1px solid var(--line-2);background:var(--card);border-radius:8px;padding:5px 11px;font-size:13px;color:var(--muted)}
-.ghost:hover{color:var(--text)}
-.ghost:disabled{opacity:.45;cursor:default}
-
-/* file */
-.drop{display:block;margin:18px;border:1.5px dashed var(--line-2);border-radius:14px;padding:42px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
-.drop.over{border-color:var(--accent);background:var(--seg-active)}
-.drop .big{font-size:16px;font-weight:500;margin-bottom:4px}
-.drop .small{font-size:13px;color:var(--muted)}
-.busy{margin:0 18px 18px;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px}
-.spinner{width:16px;height:16px;border:2px solid var(--line-2);border-top-color:var(--ink);border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.err{margin:0 18px 18px;background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:10px 14px;font-size:14px}
-.fhead{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap}
-.fhead .name{font-weight:500;font-size:14px;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fhead .meta{color:var(--faint)}
-.fhead .acts{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
-.player{padding:12px 18px;border-bottom:1px solid var(--line)}
-audio{width:100%;height:36px;display:block}
-.rows{max-height:52vh;overflow-y:auto}
-.row{display:flex;gap:16px;padding:9px 18px;border-inline-start:3px solid transparent;cursor:pointer;font-size:16.5px;line-height:1.9}
-.row:hover{background:var(--soft)}
-.row.on{background:var(--seg-active);border-inline-start-color:var(--accent)}
-.row .ts{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:5px;direction:ltr;white-space:nowrap;flex:none}
-.row .tx{flex:1;unicode-bidi:plaintext}
-
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--on-ink);padding:8px 16px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.show{opacity:1}
-footer{color:var(--faint);font-size:12px;margin-top:18px;text-align:center}
-footer a{color:inherit}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0C1213; --surface: #131B1C; --surface-2: #182223; --ink: #E5EEEE; --muted: #9AAEAF; --faint: #6A7E80;
+  --line: #213032; --line-strong: #2E4042; --accent: var(--accent-d); --accent-soft: color-mix(in srgb, var(--accent-d) 14%, transparent); --on-accent: #06201F;
+  --ok: #4CC38A; --warn: #E0A43A; --bad: #F0646C; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0C1213; --surface: #131B1C; --surface-2: #182223; --ink: #E5EEEE; --muted: #9AAEAF; --faint: #6A7E80;
+  --line: #213032; --line-strong: #2E4042; --accent: var(--accent-d); --accent-soft: color-mix(in srgb, var(--accent-d) 14%, transparent); --on-accent: #06201F;
+  --ok: #4CC38A; --warn: #E0A43A; --bad: #F0646C; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.6; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1320px; margin: 0 auto; padding-block: 18px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 16px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.mark { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--orb-a), var(--accent) 75%); flex: none; }
+.brand h1 { font-family: var(--f-display); font-weight: 500; font-size: 20px; margin: 0; }
+.brand small { display: block; color: var(--muted); font-size: 12px; }
+nav.tabs { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px; overflow-x: auto; max-width: 100%; }
+nav.tabs a { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--muted); font-size: 14px; padding: 8px 14px; border-radius: 9px; white-space: nowrap; }
+nav.tabs a[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
+nav.tabs a:not([aria-current="page"]):hover { color: var(--ink); background: var(--surface-2); }
+nav.tabs svg { width: 16px; height: 16px; flex: none; }
+.tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--surface); white-space: nowrap; }
+.pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+.pill[data-s="ok"] .dot { background: var(--ok); } .pill[data-s="bad"] .dot { background: var(--bad); }
+.icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
+.key { width: 150px; }
+.grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; min-width: 0; }
+.card + .card, .grid + .card { margin-top: 16px; }
+.card h2 { font-family: var(--f-display); font-weight: 500; font-size: 15px; margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.card h2 .sub { font-family: var(--f-body); font-weight: 400; font-size: 12px; color: var(--muted); }
+.lbl { font-size: 12px; color: var(--muted); margin: 14px 0 6px; display: flex; justify-content: space-between; gap: 8px; }
+.seg { display: flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 3px; gap: 3px; flex-wrap: wrap; }
+.seg button { flex: 1; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; padding: 7px 8px; border-radius: 7px; cursor: pointer; white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line-strong); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; direction: ltr; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip.ev { border-style: dashed; color: var(--muted); }
+.chip.ev:hover { color: var(--ink); border-color: var(--accent); }
+:is(.chip, .seg button, .btn, .btn2, textarea, select, input, nav.tabs a, .hist button, .drop, .icon):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+textarea, input[type=text], input[type=password] { width: 100%; font: inherit; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 9px 12px; }
+textarea { min-height: 120px; resize: vertical; font-size: 16px; line-height: 1.8; }
+textarea:focus, input:focus { border-color: var(--accent); outline: none; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 12px; }
+select, input[type=range] { width: 100%; font: inherit; font-size: 13px; color: var(--ink); }
+select { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 10px; }
+input[type=range] { accent-color: var(--accent); }
+.val { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.btn { font: inherit; font-weight: 500; font-size: 15px; border: 0; border-radius: var(--r-sm); padding: 12px 18px; background: var(--accent); color: var(--on-accent); cursor: pointer; width: 100%; margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.btn[data-busy="true"] { background: var(--bad); color: #fff; }
+.btn[data-on="true"] { background: var(--bad); color: #fff; }
+.btn2 { font: inherit; font-size: 13px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: var(--r-sm); padding: 7px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.btn2:hover { border-color: var(--accent); }
+.hint { font-size: 12px; color: var(--faint); margin-top: 8px; }
+.err { font-size: 13px; color: var(--bad); margin-top: 6px; min-height: 18px; }
+.stage { padding: 0; overflow: hidden; }
+.stage-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px 0; gap: 8px; flex-wrap: wrap; }
+.state { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.state .led { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+.state[data-s="gen"] .led { background: var(--warn); }
+.state[data-s="play"] .led, .state[data-s="listen"] .led { background: var(--accent); }
+.state[data-s="speech"] .led { background: var(--ok); }
+.state[data-s="error"] .led { background: var(--bad); }
+.orb-slot { height: 300px; position: relative; }
+#orb { display: block; width: 100%; height: 100%; }
+.orb-fallback { height: 100%; display: grid; place-items: center; }
+.orb-fallback div { width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--orb-a), var(--accent) 75%); }
+.transcript { padding: 0 22px 16px; font-size: 19px; line-height: 2; min-height: 72px; max-height: 320px; overflow-y: auto; }
+.transcript p { margin: 0 0 6px; }
+.transcript .w { color: var(--faint); transition: color .12s; }
+.transcript .w.on { color: var(--ink); }
+.transcript .interim { color: var(--faint); }
+.transcript .placeholder { color: var(--faint); font-size: 15px; }
+.tag { font-family: var(--f-mono); font-size: 12px; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 1px 6px; margin: 0 2px; direction: ltr; display: inline-block; line-height: 1.6; }
+.scrub { display: flex; align-items: center; gap: 12px; padding: 0 22px 18px; flex-wrap: wrap; }
+.bar { flex: 1; min-width: 120px; height: 4px; background: var(--line); border-radius: 2px; position: relative; overflow: hidden; }
+.bar i, .bar b { position: absolute; inset: 0 0 0 auto; width: 0%; border-radius: 2px; }
+.bar i { background: var(--accent); } .bar b { background: var(--line-strong); }
+.time { font-family: var(--f-mono); font-size: 12px; color: var(--muted); direction: ltr; min-width: 92px; text-align: left; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.tile { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 12px 14px; min-width: 0; }
+.tile .k { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
+.tile .v { font-family: var(--f-mono); font-size: 23px; font-weight: 500; margin-top: 2px; direction: ltr; text-align: right; font-variant-numeric: tabular-nums; }
+.tile .v small { font-size: 13px; color: var(--muted); font-weight: 400; }
+.tile .s { font-size: 11px; color: var(--faint); margin-top: 2px; }
+.badge { font-size: 11px; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.badge.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); }
+.badge.warn { color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, transparent); }
+.badge.bad { color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); }
+.badge.idle { color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); }
+.scroll-x { overflow-x: auto; margin-top: 14px; }
+svg.tl { display: block; width: 100%; min-width: 560px; height: auto; }
+.legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 8px; border-radius: 3px; margin-left: 6px; vertical-align: middle; background: var(--c); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
+th { text-align: right; font-weight: 500; color: var(--muted); font-size: 12px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.num { font-family: var(--f-mono); direction: ltr; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hist { display: grid; gap: 6px; }
+.hist button { all: unset; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); cursor: pointer; background: var(--surface-2); }
+.hist .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+.hist .m { font-family: var(--f-mono); font-size: 12px; color: var(--muted); direction: ltr; }
+.hist .d { grid-column: 1 / -1; font-size: 12px; color: var(--faint); }
+.empty { color: var(--faint); font-size: 13px; padding: 8px 0; }
+.drop { border: 1.5px dashed var(--line-strong); border-radius: var(--r); padding: 22px; text-align: center; color: var(--muted); background: var(--surface-2); cursor: pointer; display: grid; gap: 6px; justify-items: center; }
+.drop[data-over="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.drop svg { width: 28px; height: 28px; color: var(--accent); }
+.drop b { color: var(--ink); font-weight: 500; }
+.segs { display: grid; gap: 2px; max-height: 460px; overflow-y: auto; }
+.seg-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 8px 6px; border-radius: 8px; cursor: pointer; }
+.seg-row:hover { background: var(--surface-2); }
+.seg-row.on { background: var(--accent-soft); }
+.seg-row .ts { font-family: var(--f-mono); font-size: 12px; color: var(--accent); direction: ltr; padding-top: 3px; }
+.exports { display: flex; gap: 8px; flex-wrap: wrap; }
+audio { width: 100%; margin-top: 10px; }
+.voices { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.voice { border: 1px solid var(--line); border-radius: var(--r); padding: 14px; background: var(--surface-2); display: grid; gap: 10px; min-width: 0; }
+.voice .top { display: flex; align-items: center; gap: 10px; }
+.voice .av { width: 38px; height: 38px; border-radius: 50%; flex: none; background: radial-gradient(circle at 35% 30%, var(--orb-a), var(--accent) 80%); }
+.voice .nm { font-weight: 500; }
+.voice .meta { font-size: 12px; color: var(--muted); }
+.soon { border: 1px dashed var(--line-strong); border-radius: var(--r); padding: 16px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.soon b { color: var(--ink); font-weight: 500; }
+.meter { display: flex; align-items: flex-end; gap: 3px; height: 28px; }
+.meter i { width: 4px; background: var(--accent); border-radius: 2px; height: 10%; }
+.toast { position: fixed; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 16px; border-radius: 999px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; }
+.toast.show { opacity: 1; }
+footer { color: var(--faint); font-size: 12px; text-align: center; }
+footer a { color: inherit; }
+@media (max-width: 920px) { .grid { grid-template-columns: minmax(0, 1fr); } .orb-slot { height: 240px; } }
+@media (prefers-reduced-motion: reduce) { .transcript .w { transition: none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
- <div class="card">
-  <div class="top">
-   <div class="logo" aria-hidden="true">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/></svg>
-   </div>
-   <span class="title">تفريغ الكلام</span>
-   <div class="seg" role="tablist">
-    <button role="tab" aria-selected="true" data-tab="live">مباشر</button>
-    <button role="tab" aria-selected="false" data-tab="file">ملف</button>
-   </div>
-   <div class="tools">
-    <input class="key hidden" id="apiKey" type="password" placeholder="مفتاح الـ API" autocomplete="off" size="14">
-    <select id="provider" aria-label="الموديل"></select>
-    <button class="icon" id="themeBtn" aria-label="فاتح / غامق" title="فاتح / غامق">
-     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
-    </button>
-   </div>
-  </div>
-
-  <!-- live -->
-  <section id="live">
-   <div class="metrics">
-    <div class="metric"><div class="k">First token</div><div class="v" id="mFirst">—</div></div>
-    <div class="metric"><div class="k">Latency</div><div class="v" id="mLat">—</div></div>
-    <div class="metric"><div class="k">End of speech → final</div><div class="v" id="mEos">—</div></div>
-    <div class="metric"><div class="k">RTF</div><div class="v" id="mRtf">—</div></div>
-   </div>
-   <div class="transcript" id="tx"><div class="placeholder">اضغط على المايك وابدأ الكلام.<br>النص هيظهر كلمة بكلمة وانت بتتكلم.</div></div>
-   <div class="bar">
-    <button class="rec" id="recBtn" aria-label="ابدأ التسجيل">
-     <svg id="icMic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-     <svg id="icStop" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
-    </button>
-    <span class="state" id="state"><i></i><span id="stateText">غير متصل</span></span>
-    <canvas class="wave" id="wave"></canvas>
-    <span class="clock" id="clock">00:00</span>
-    <button class="ghost" id="copyLive" disabled>نسخ</button>
-    <button class="ghost" id="dlLive" disabled>تنزيل</button>
-    <button class="ghost" id="clearLive" disabled>مسح</button>
-   </div>
-  </section>
-
-  <!-- file -->
-  <section id="file" class="hidden">
-   <label class="drop" id="drop">
-    <input type="file" id="fileInput" accept="audio/*,video/*,.wav,.mp3,.m4a,.ogg,.flac,.webm,.mp4" hidden>
-    <div class="big">اسحب ملف صوت هنا أو اضغط للاختيار</div>
-    <div class="small">wav · mp3 · m4a · ogg · flac · webm · mp4 — الملفات الطويلة بتتقسم تلقائياً</div>
-   </label>
-   <div class="busy hidden" id="busy"><span class="spinner"></span><span id="busyText">جاري التفريغ…</span></div>
-   <div class="err hidden" id="fileErr"></div>
-   <div id="result" class="hidden" style="border-top:1px solid var(--line)">
-    <div class="fhead">
-     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M10 17a1.5 1.5 0 1 1-1.5-1.5H10V11l3-1"/></svg>
-     <span class="name" id="rName"></span>
-     <span class="meta" id="rMeta"></span>
-     <div class="acts">
-      <button class="ghost" id="rCopy">نسخ</button>
-      <button class="ghost" data-fmt="srt">SRT</button>
-      <button class="ghost" data-fmt="vtt">VTT</button>
-      <button class="ghost" data-fmt="txt">TXT</button>
-      <button class="ghost" data-fmt="json">JSON</button>
-     </div>
+  <header>
+    <div class="brand">
+      <div class="mark" aria-hidden="true"></div>
+      <div><h1>استوديو صدى</h1><small>تفريغ الكلام · تحويل النص لصوت · الأصوات</small></div>
     </div>
-    <div class="player"><audio id="audio" controls preload="metadata"></audio></div>
-    <div class="rows" id="rows"></div>
-   </div>
-  </section>
- </div>
- <footer><a href="/docs">API docs</a> · <span dir="ltr">GET /v1/providers · POST /v1/transcriptions · WS /v1/stream</span></footer>
-</div>
-<div class="toast" id="toast"></div>
+    <nav class="tabs" aria-label="الأقسام">
+      <a href="#live" data-tab="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>مباشر</a>
+      <a href="#file" data-tab="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>ملف</a>
+      <a href="#tts" data-tab="tts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>صوت</a>
+      <a href="#voices" data-tab="voices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M17 7a3 3 0 0 1 0 6M19 20a5 5 0 0 0-2.5-4.3"/></svg>الأصوات</a>
+    </nav>
+    <div class="tools">
+      <span class="pill" id="health" data-s=""><span class="dot"></span><span id="health-t">بيتصل…</span></span>
+      <input class="key" id="apiKey" type="password" placeholder="مفتاح الـ API" autocomplete="off" hidden>
+      <button class="icon" id="themeBtn" aria-label="فاتح / غامق" title="فاتح / غامق"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
+    </div>
+  </header>
 
+  <!-- ================= LIVE STT ================= -->
+  <section data-panel="live" hidden>
+    <div class="grid">
+      <div class="card">
+        <h2>تفريغ مباشر <span class="sub">بيكتب وانت بتتكلم</span></h2>
+        <div class="lbl"><label for="stt-provider">الموديل</label></div>
+        <select id="stt-provider"></select>
+        <div class="lbl"><span>مستوى الميكروفون</span><span class="val" id="clock">00:00</span></div>
+        <div class="meter" id="meter" aria-hidden="true"></div>
+        <button class="btn" id="rec" data-on="false"><span id="rec-t">ابدأ التسجيل</span></button>
+        <div class="exports" style="margin-top:12px">
+          <button class="btn2" id="copyLive">نسخ</button><button class="btn2" id="dlLive">تنزيل</button><button class="btn2" id="clearLive">مسح</button>
+        </div>
+      </div>
+      <div class="card stage">
+        <div class="stage-top"><h2 style="margin:0">اللي اتقال</h2><div class="state" id="live-state" data-s="idle"><span class="led"></span><span id="live-state-t">جاهز</span></div></div>
+        <div class="orb-slot" id="slot-live"></div>
+        <div class="transcript" id="tx"><div class="placeholder">دوس ابدأ التسجيل واتكلم. النص هيظهر كلمة بكلمة.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>الأداء <span class="sub">الجلسة الحالية</span></h2>
+      <div class="tiles" id="live-tiles"></div>
+    </div>
+  </section>
+
+  <!-- ================= FILE STT ================= -->
+  <section data-panel="file" hidden>
+    <div class="grid">
+      <div class="card">
+        <h2>تفريغ ملف <span class="sub" id="file-limits"></span></h2>
+        <label class="drop" id="drop" tabindex="0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          <b>اسحب ملف صوت أو فيديو هنا</b><span style="font-size:12px">wav · mp3 · m4a · ogg · flac · webm · mp4</span>
+          <input type="file" id="fileInput" accept="audio/*,video/*,.wav,.mp3,.m4a,.ogg,.flac,.webm,.mp4" hidden>
+        </label>
+        <div class="err" id="fileErr"></div>
+        <div id="fileInfo" hidden>
+          <div class="lbl">الملف</div>
+          <div style="font-size:14px" id="rName"></div>
+          <audio id="audio" controls preload="metadata"></audio>
+          <div class="lbl">تصدير</div>
+          <div class="exports"><button class="btn2" id="rCopy">نسخ</button><button class="btn2" data-fmt="txt">TXT</button><button class="btn2" data-fmt="srt">SRT</button><button class="btn2" data-fmt="vtt">VTT</button><button class="btn2" data-fmt="json">JSON</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>النص بالتوقيت <span class="sub" id="rMeta"></span></h2>
+        <div class="segs" id="rows"><div class="empty">ارفع ملف علشان يظهر النص هنا.</div></div>
+      </div>
+    </div>
+    <div class="card"><h2>الأداء</h2><div class="tiles" id="file-tiles"><div class="empty">لسه مافيش ملف.</div></div></div>
+  </section>
+
+  <!-- ================= TTS ================= -->
+  <section data-panel="tts" hidden>
+    <div class="grid">
+      <div class="card">
+        <h2>تحويل نص لصوت <span class="sub">النص من غير تشكيل</span></h2>
+        <div class="lbl">الموديل</div>
+        <div class="seg" id="tts-models" role="group" aria-label="الموديل"></div>
+        <div class="lbl"><label for="tts-voice">الصوت</label></div>
+        <select id="tts-voice"></select>
+        <div class="lbl">الإحساس</div>
+        <div class="chips" id="emotions"></div>
+        <div class="lbl">الأحداث · بتتحط مكان المؤشر</div>
+        <div class="chips" id="events"></div>
+        <div class="lbl"><label for="txt">النص</label><span class="val" id="txt-count"></span></div>
+        <textarea id="txt">أهلا وسهلا! &lt;laugh&gt; يسعدني أخدمك اليوم. طلبك وصل لوسيل قبل الموعد، والحين تقدر تتابعه من صفحة Order Tracking في التطبيق.</textarea>
+        <div class="err" id="txt-err"></div>
+        <div class="row">
+          <div><div class="lbl" style="margin-top:4px"><label for="speed">السرعة</label><span class="val" id="speed-v">1.00×</span></div><input id="speed" type="range" min="0.7" max="1.3" step="0.05" value="1"></div>
+          <div><div class="lbl" style="margin-top:4px"><label for="steps">الجودة</label></div><select id="steps"><option value="8">عادي · 8 خطوات</option><option value="16">عالي · 16 خطوة</option><option value="4">سريع · 4 خطوات</option></select></div>
+          <div><div class="lbl" style="margin-top:4px"><label for="first">أول قطعة</label></div><select id="first"><option value="3">3 كلمات</option><option value="5">5 كلمات</option><option value="0">جملة كاملة</option></select></div>
+        </div>
+        <button class="btn" id="go" data-busy="false"><span id="go-t">ولّد واسمع</span></button>
+        <div class="hint" id="tts-hint">أول قطعة صغيرة علشان الصوت يبدأ أسرع، والباقي بييجي جملة جملة وهو بيتكلم.</div>
+      </div>
+      <div class="card stage">
+        <div class="stage-top"><h2 style="margin:0">الصوت</h2><div class="state" id="tts-state" data-s="idle"><span class="led"></span><span id="tts-state-t">جاهز</span></div></div>
+        <div class="orb-slot" id="slot-tts"></div>
+        <div class="transcript" id="transcript"><div class="placeholder">اكتب نص ودوس ولّد واسمع.</div></div>
+        <div class="scrub"><div class="bar"><b id="buf"></b><i id="prog"></i></div><span class="time" id="time">0.00 / 0.00 s</span><button class="btn2" id="dlTts">تنزيل WAV</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>الأداء <span class="sub" id="perf-sub"></span></h2>
+      <div class="tiles" id="tiles"><div class="empty">ولّد أي جملة علشان تظهر الأرقام.</div></div>
+      <div id="cmp"></div>
+      <div class="scroll-x"><svg class="tl" id="timeline" role="img" aria-label="توقيت كل قطعة: التوليد على السيرفر والتشغيل عندك"></svg></div>
+      <div class="legend"><span style="--c: var(--line-strong)">الشبكة / الانتظار</span><span style="--c: var(--accent-soft)">التوليد على الـ GPU</span><span style="--c: var(--accent)">التشغيل</span><span style="--c: var(--bad)">توقّف</span></div>
+      <div class="scroll-x"><table>
+        <thead><tr><th>#</th><th>القطعة</th><th>كلمات</th><th>جاهزة على السيرفر</th><th>وصلت عندك</th><th>انتظار</th><th>توليد</th><th>vocoder</th><th>طول الصوت</th><th>RTF</th><th>الحالة</th></tr></thead>
+        <tbody id="chunks"></tbody>
+      </table></div>
+    </div>
+    <div class="card"><h2>السجل <span class="sub">دوس على أي سطر يتسمع تاني</span></h2><div class="hist" id="hist"><div class="empty">لسه مافيش.</div></div></div>
+  </section>
+
+  <!-- ================= VOICES ================= -->
+  <section data-panel="voices" hidden>
+    <div class="grid">
+      <div class="card">
+        <h2>صوت جديد</h2>
+        <div class="soon">
+          <b>نسخ الصوت لسه مش متاح.</b><br>
+          جربنا نعمله على Supertonic والجودة ماكانتش كفاية، فهيتضاف بموديل متخصص في نسخ الأصوات. ولحد ما يجهز، الأصوات المتاحة هي صوت الـ bot اللي اتدرب عليه الموديل، والـ 10 أصوات الجاهزة.
+        </div>
+      </div>
+      <div class="card">
+        <h2>الأصوات المتاحة <span class="sub" id="v-count"></span></h2>
+        <div class="voices" id="voice-list"><div class="empty">بيحمّل…</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer><a href="/docs">API docs</a> · <span dir="ltr">/v1/stream · /v1/transcriptions · /v1/tts/stream · /v1/tts/speech</span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (() => {
 'use strict';
-const $ = id => document.getElementById(id);
-const store = {
-  get(k){ try { return localStorage.getItem(k); } catch { return null; } },
-  set(k,v){ try { localStorage.setItem(k,v); } catch {} },
+const $ = (id) => document.getElementById(id);
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css = (v) => getComputedStyle(root).getPropertyValue(v).trim();
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const f0 = (n) => Math.round(n).toLocaleString('en-US');
+const f2 = (n) => Number(n).toFixed(2);
+const clock = (s) => { s = Math.max(0, Math.floor(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2400); }
+function save(name, data, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1500); }
+const tileHTML = (t) => t.map(([k, v, s, b]) => `<div class="tile"><div class="k"><span>${k}</span>${b ? `<span class="badge ${b[0]}">${b[1]}</span>` : ''}</div><div class="v">${v}</div><div class="s">${s || ''}</div></div>`).join('');
+const msv = (v) => v == null ? '—' : v >= 1000 ? `${(v / 1000).toFixed(2)}<small> s</small>` : `${f0(v)}<small> ms</small>`;
+let level = 0;      // what the pearl follows (0..1)
+
+/* ───── theme, key, health ───── */
+const savedTheme = store.get('theme'); if (savedTheme) root.dataset.theme = savedTheme;
+$('themeBtn').onclick = () => {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark'; store.set('theme', root.dataset.theme);
 };
-const clock = s => { s=Math.max(0,Math.floor(s)); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
-const ms = v => v==null ? '—' : (v>=1000 ? (v/1000).toFixed(2)+'<small> s</small>' : Math.round(v)+'<small> ms</small>');
-const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),1800); }
-function save(name, text, type){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
-
-/* theme */
-const savedTheme=store.get('theme'); if(savedTheme) document.documentElement.dataset.theme=savedTheme;
-$('themeBtn').onclick=()=>{ const r=document.documentElement;
-  const dark = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  r.dataset.theme = dark?'light':'dark'; store.set('theme', r.dataset.theme); };
-
-/* tabs */
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-selected', x===b));
-  $('live').classList.toggle('hidden', b.dataset.tab!=='live');
-  $('file').classList.toggle('hidden', b.dataset.tab!=='file');
-});
-
-/* providers + key */
-let providers=[];
-const key=()=>$('apiKey').value.trim();
-const authHeaders=()=>key()?{'Authorization':'Bearer '+key()}:{};
-$('apiKey').value=store.get('apiKey')||'';
-$('apiKey').onchange=()=>{ store.set('apiKey',key()); loadProviders(); };
-async function boot(){
-  try{ const h=await (await fetch('/health')).json(); $('apiKey').classList.toggle('hidden', !h.auth); }
-  catch{ setState('error','السيرفر مش متاح'); return; }
-  loadProviders();
+const key = () => $('apiKey').value.trim();
+const auth = () => key() ? { Authorization: 'Bearer ' + key() } : {};
+$('apiKey').value = store.get('apiKey') || '';
+$('apiKey').onchange = () => { store.set('apiKey', key()); loadAll(); };
+let health = null;
+function setHealth(s, t) { $('health').dataset.s = s; $('health-t').textContent = t; }
+async function boot() {
+  try { health = await (await fetch('/health')).json(); }
+  catch { setHealth('bad', 'السيرفر مش متاح'); return; }
+  $('apiKey').hidden = !health.auth;
+  loadAll();
 }
-async function loadProviders(){
-  const r=await fetch('/v1/providers',{headers:authHeaders()});
-  if(r.status===401){ $('apiKey').classList.remove('hidden'); setState('error','محتاج مفتاح API'); return; }
-  providers=await r.json();
-  const sel=$('provider'), saved=store.get('provider');
-  sel.innerHTML=providers.map(p=>`<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('');
-  const pick=providers.find(p=>p.id===saved)||providers.find(p=>p.default)||providers[0];
-  if(pick) sel.value=pick.id;
-  sel.classList.toggle('hidden', providers.length<2);   // one model: nothing to choose
-  setState('idle','جاهز');
+async function getJSON(url) {
+  const r = await fetch(url, { headers: auth() });
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error((body.error && body.error.message) || r.statusText); e.status = r.status; e.code = body.error && body.error.code; throw e; }
+  return body;
 }
-$('provider').onchange=()=>store.set('provider',$('provider').value);
-const current=()=>providers.find(p=>p.id===$('provider').value);
+async function loadAll() {
+  try { await loadStt(); await loadTts(); setHealth('ok', 'متصل'); }
+  catch (e) { if (e.status === 401) { $('apiKey').hidden = false; setHealth('bad', 'محتاج مفتاح API'); } else setHealth('bad', e.message); }
+}
 
-function setState(kind, text){ $('state').className='state '+(kind==='speaking'?'speaking':kind==='error'?'error':''); $('stateText').textContent=text; }
+/* ───── tabs ───── */
+const TABS = ['live', 'file', 'tts', 'voices'];
+function route() {
+  const t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'tts';
+  document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== t; });
+  document.querySelectorAll('nav.tabs a').forEach((a) => { if (a.dataset.tab === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const node = $('orb') || document.querySelector('.orb-fallback');
+  const slot = $(t === 'live' ? 'slot-live' : 'slot-tts');
+  if (node && node.parentElement !== slot) slot.appendChild(node);
+}
+addEventListener('hashchange', route);
 
-/* ───────── live ───────── */
-const WORKLET=`class P extends AudioWorkletProcessor{constructor(){super();this.b=[];this.n=0;this.t=Math.round(sampleRate*0.05);}
+/* ════════════════ STT: providers ════════════════ */
+let sttProviders = [];
+async function loadStt() {
+  sttProviders = await getJSON('/v1/providers');
+  const sel = $('stt-provider'), saved = store.get('provider');
+  sel.innerHTML = sttProviders.map((p) => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('');
+  const pick = sttProviders.find((p) => p.id === saved) || sttProviders.find((p) => p.default) || sttProviders[0];
+  if (pick) sel.value = pick.id;
+}
+$('stt-provider').onchange = () => store.set('provider', $('stt-provider').value);
+
+/* ════════════════ STT: live ════════════════ */
+const WORKLET = `class P extends AudioWorkletProcessor{constructor(){super();this.b=[];this.n=0;this.t=Math.round(sampleRate*0.05);}
 process(i){const c=i[0]&&i[0][0];if(!c)return true;this.b.push(new Float32Array(c));this.n+=c.length;
 if(this.n>=this.t){const o=new Int16Array(this.n);let k=0;for(const a of this.b)for(let j=0;j<a.length;j++){const s=Math.max(-1,Math.min(1,a[j]));o[k++]=s<0?s*0x8000:s*0x7FFF;}
 this.port.postMessage(o.buffer,[o.buffer]);this.b=[];this.n=0;}return true;}}registerProcessor('pcm16',P);`;
-
-let ws=null, ctx=null, media=null, node=null, analyser=null, raf=0, tick=0, t0=0, live=false;
-let finals=[], liveEl=null, prevWords=[], lat=[], rtf=[];
-
-const tx=$('tx');
-function clearPlaceholder(){ const p=tx.querySelector('.placeholder'); if(p) p.remove(); }
-function scrollEnd(){ tx.scrollTop=tx.scrollHeight; }
-function actions(){ const has=finals.length>0; ['copyLive','dlLive','clearLive'].forEach(i=>$(i).disabled=!has); }
-
-/* interim: words already shown stay; words that just arrived glow, the newest one is marked */
-function showInterim(text){
-  clearPlaceholder();
-  const words=text.split(/\s+/).filter(Boolean);
-  let same=0; while(same<words.length && same<prevWords.length && words[same]===prevWords[same]) same++;
-  if(!liveEl){ liveEl=document.createElement('p'); liveEl.className='live'; tx.appendChild(liveEl); }
-  liveEl.innerHTML=words.map((w,i)=>{
-    const cls = i===words.length-1 ? 'w last' : (i>=same ? 'w fresh' : 'w');
-    return `<span class="${cls}">${esc(w)}</span>`;
-  }).join(' ');
-  liveEl.querySelectorAll('.w.fresh').forEach(el=>requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('fresh'))));
-  prevWords=words; scrollEnd();
+let ws = null, actx = null, media = null, node = null, analyser = null, meterRaf = 0, tick = 0, t0 = 0, live = false;
+let finals = [], liveEl = null, prevWords = [], lat = [], rtfs = [], firstTok = null, eosMs = null;
+const meter = $('meter'); meter.innerHTML = Array.from({ length: 28 }, () => '<i></i>').join('');
+const tx = $('tx');
+const liveState = (s, t) => { $('live-state').dataset.s = s; $('live-state-t').textContent = t; };
+const avg = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+function liveTiles() {
+  const s = [...lat].sort((a, b) => a - b);
+  $('live-tiles').innerHTML = tileHTML([
+    ['أول كلمة', msv(firstTok), 'من أول ما بدأت تتكلم', firstTok == null ? null : firstTok < 600 ? ['ok', 'سريع'] : ['warn', 'مقبول']],
+    ['تأخير الكلام (p50)', msv(s.length ? s[Math.floor(s.length / 2)] : null), s.length ? `p95 ${f0(s[Math.floor(s.length * 0.95)] || s[s.length - 1])} ms` : '', null],
+    ['نهاية الجملة (EOS)', msv(eosMs), 'من سكوتك لحد ما الجملة تتقفل', null],
+    ['RTF', rtfs.length ? avg(rtfs).toFixed(3) : '—', 'وقت الـ GPU ÷ طول الصوت', null],
+    ['جمل نهائية', String(finals.length), live ? 'الجلسة شغالة' : 'آخر جلسة', null],
+  ]);
 }
-function showFinal(text){
+function clearPlaceholder() { const p = tx.querySelector('.placeholder'); if (p) p.remove(); }
+function showInterim(text) {
   clearPlaceholder();
-  if(liveEl){ liveEl.remove(); liveEl=null; }
-  prevWords=[];
-  const p=document.createElement('p'); p.textContent=text; tx.appendChild(p);
-  finals.push(text); actions(); scrollEnd();
+  const words = text.split(/\s+/).filter(Boolean);
+  if (!liveEl) { liveEl = document.createElement('p'); liveEl.className = 'interim'; tx.appendChild(liveEl); }
+  liveEl.textContent = words.join(' '); prevWords = words; tx.scrollTop = tx.scrollHeight;
 }
-function avg(a){ return a.length ? a.reduce((x,y)=>x+y,0)/a.length : null; }
-function onEvent(m){
-  switch(m.type){
-    case 'speech_start': setState('speaking','بيتكلم'); break;
-    case 'speech_end': setState('idle','ساكت'); break;
+function showFinal(text) {
+  clearPlaceholder();
+  if (liveEl) { liveEl.remove(); liveEl = null; }
+  prevWords = [];
+  const p = document.createElement('p'); p.textContent = text; tx.appendChild(p);
+  finals.push(text); tx.scrollTop = tx.scrollHeight;
+}
+function onSttEvent(m) {
+  switch (m.type) {
+    case 'speech_start': liveState('speech', 'بيتكلم'); break;
+    case 'speech_end': liveState('listen', 'ساكت'); break;
     case 'interim':
       showInterim(m.text);
-      if(m.first_token_ms!=null) $('mFirst').innerHTML=ms(m.first_token_ms);
-      if(m.latency_ms!=null){ lat.push(m.latency_ms); if(lat.length>40) lat.shift(); $('mLat').innerHTML=ms(avg(lat)); }
-      if(m.rtf!=null){ rtf.push(m.rtf); if(rtf.length>40) rtf.shift(); $('mRtf').textContent=avg(rtf).toFixed(3); }
+      if (m.first_token_ms != null) firstTok = m.first_token_ms;
+      if (m.latency_ms != null) { lat.push(m.latency_ms); if (lat.length > 200) lat.shift(); }
+      if (m.rtf != null) { rtfs.push(m.rtf); if (rtfs.length > 200) rtfs.shift(); }
       break;
     case 'final':
       showFinal(m.text);
-      if(m.eos_ms!=null) $('mEos').innerHTML=ms(m.eos_ms);
-      if(m.first_token_ms!=null) $('mFirst').innerHTML=ms(m.first_token_ms);
-      if(m.rtf!=null){ rtf.push(m.rtf); $('mRtf').textContent=avg(rtf).toFixed(3); }
+      if (m.eos_ms != null) eosMs = m.eos_ms;
+      if (m.rtf != null) rtfs.push(m.rtf);
       break;
-    case 'eos': $('mEos').innerHTML=ms(m.eos_ms); break;
+    case 'eos': eosMs = m.eos_ms; break;
     case 'error': toast(m.message); break;
   }
+  liveTiles();
 }
-
-function drawWave(){
-  const c=$('wave'), g=c.getContext('2d'); const dpr=devicePixelRatio||1;
-  c.width=c.clientWidth*dpr; c.height=c.clientHeight*dpr;
-  const buf=new Uint8Array(analyser.fftSize), bars=Math.max(20,Math.floor(c.clientWidth/7)), hist=new Array(bars).fill(0);
-  const color=getComputedStyle(document.documentElement).getPropertyValue('--faint').trim();
-  (function loop(){ raf=requestAnimationFrame(loop); analyser.getByteTimeDomainData(buf);
-    let s=0; for(const v of buf){ const x=(v-128)/128; s+=x*x; }
-    hist.push(Math.min(1,Math.sqrt(s/buf.length)*5)); hist.shift();
-    g.clearRect(0,0,c.width,c.height); g.fillStyle=color; const bw=c.width/bars;
-    hist.forEach((v,i)=>{ const h=Math.max(3*dpr, v*c.height); const x=c.width-(i+1)*bw; g.beginPath();
-      g.roundRect ? g.roundRect(x+bw*0.3,(c.height-h)/2,bw*0.4,h,2*dpr) : g.rect(x+bw*0.3,(c.height-h)/2,bw*0.4,h); g.fill(); });
+function meterLoop() {
+  const buf = new Uint8Array(analyser.fftSize), bars = meter.querySelectorAll('i');
+  (function loop() {
+    meterRaf = requestAnimationFrame(loop); analyser.getByteTimeDomainData(buf);
+    let s = 0; for (const v of buf) { const x = (v - 128) / 128; s += x * x; }
+    const lvl = Math.min(1, Math.sqrt(s / buf.length) * 5);
+    level = lvl;
+    bars.forEach((b, k) => { b.style.height = `${Math.max(8, Math.min(100, lvl * 100 * (0.55 + 0.45 * Math.abs(Math.sin(k * 1.3 + performance.now() / 120)))))}%`; });
   })();
 }
-
-function recUI(on){ $('recBtn').classList.toggle('on',on); $('icMic').classList.toggle('hidden',on); $('icStop').classList.toggle('hidden',!on);
-  $('recBtn').setAttribute('aria-label', on?'أوقف':'ابدأ التسجيل'); }
-
-async function start(){
-  const p=current(); if(!p) return;
-  $('recBtn').disabled=true; setState('idle','بيتصل…');
-  try{
-    media=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
-    ctx=new AudioContext();
-    const src=ctx.createMediaStreamSource(media);
-    analyser=ctx.createAnalyser(); analyser.fftSize=1024; src.connect(analyser);
-    await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET],{type:'application/javascript'})));
-    node=new AudioWorkletNode(ctx,'pcm16'); src.connect(node);
-    const q=new URLSearchParams({provider:p.id, rate:String(ctx.sampleRate)}); if(key()) q.set('api_key',key());
-    ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/v1/stream?${q}`);
-    ws.binaryType='arraybuffer';
-    ws.onmessage=e=>{ const m=JSON.parse(e.data);
-      if(m.type==='ready'){ live=true; t0=Date.now(); lat=[]; rtf=[]; recUI(true); $('recBtn').disabled=false; setState('idle','ساكت');
-        tick=setInterval(()=>$('clock').textContent=clock((Date.now()-t0)/1000),500);
-        node.port.onmessage=ev=>{ if(ws&&ws.readyState===1) ws.send(ev.data); }; drawWave(); }
-      else if(m.type==='done') ws.close();
-      else onEvent(m); };
-    ws.onclose=ev=>{ teardown();
-      const why={4401:'مفتاح الـ API غلط',4404:'الموديل مش موجود',4408:'مفيش صوت من فترة، الاتصال اتقفل',
-        4413:'حجم الصوت المبعوث كبير',4429:'السيرفر مشغول، جرّب كمان شوية',4430:'وصلت للحد الأقصى لمدة الجلسة',
-        1011:'حصل خطأ في السيرفر'}[ev.code];
-      if(why) toast(why);
-      setState(why?'error':'idle', why||'غير متصل'); };
-    ws.onerror=()=>{ setState('error','فشل الاتصال'); };
-  }catch(e){ toast('تعذّر الوصول للمايك: '+e.message); teardown(); setState('idle','غير متصل'); }
+function recUI(on) { $('rec').dataset.on = String(on); $('rec-t').textContent = on ? 'وقّف' : 'ابدأ التسجيل'; }
+async function startRec() {
+  const pid = $('stt-provider').value; if (!pid) return toast('مافيش موديل متاح');
+  $('rec').disabled = true; liveState('gen', 'بيتصل…');
+  try {
+    media = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
+    actx = new AudioContext();
+    const src = actx.createMediaStreamSource(media);
+    analyser = actx.createAnalyser(); analyser.fftSize = 1024; src.connect(analyser);
+    await actx.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET], { type: 'application/javascript' })));
+    node = new AudioWorkletNode(actx, 'pcm16'); src.connect(node);
+    const q = new URLSearchParams({ provider: pid, rate: String(actx.sampleRate) }); if (key()) q.set('api_key', key());
+    ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/v1/stream?${q}`);
+    ws.binaryType = 'arraybuffer';
+    ws.onmessage = (e) => {
+      const m = JSON.parse(e.data);
+      if (m.type === 'ready') {
+        live = true; t0 = Date.now(); lat = []; rtfs = []; firstTok = null; eosMs = null; recUI(true); $('rec').disabled = false; liveState('listen', 'ساكت');
+        tick = setInterval(() => { $('clock').textContent = clock((Date.now() - t0) / 1000); }, 500);
+        node.port.onmessage = (ev) => { if (ws && ws.readyState === 1) ws.send(ev.data); };
+        meterLoop(); liveTiles();
+      } else if (m.type === 'done') ws.close();
+      else onSttEvent(m);
+    };
+    ws.onclose = (ev) => {
+      teardown();
+      const why = { 4401: 'مفتاح الـ API غلط', 4404: 'الموديل مش موجود', 4408: 'مفيش صوت من فترة، الاتصال اتقفل', 4413: 'حجم الصوت المبعوث كبير',
+        4429: 'السيرفر مشغول، جرّب كمان شوية', 4430: 'وصلت للحد الأقصى لمدة الجلسة', 1011: 'حصل خطأ في السيرفر' }[ev.code];
+      if (why) toast(why);
+      liveState(why ? 'error' : 'idle', why || 'متوقف');
+    };
+    ws.onerror = () => liveState('error', 'فشل الاتصال');
+  } catch (e) { toast('تعذّر الوصول للمايك: ' + e.message); teardown(); liveState('idle', 'متوقف'); }
 }
-function stop(){
-  if(node) node.port.onmessage=null;
-  stopAudio();
-  if(ws&&ws.readyState===1){ ws.send(JSON.stringify({type:'stop'})); $('recBtn').disabled=true; setState('idle','بيخلّص آخر جملة…'); }
+function stopRec() {
+  if (node) node.port.onmessage = null;
+  stopMic();
+  if (ws && ws.readyState === 1) { ws.send(JSON.stringify({ type: 'stop' })); $('rec').disabled = true; liveState('gen', 'بيخلّص آخر جملة…'); }
   else teardown();
 }
-function stopAudio(){ cancelAnimationFrame(raf); if(media) media.getTracks().forEach(t=>t.stop()); if(ctx) ctx.close().catch(()=>{}); media=ctx=node=null; }
-function teardown(){ live=false; clearInterval(tick); stopAudio(); ws=null; recUI(false); $('recBtn').disabled=false;
-  if(liveEl){ const t=liveEl.textContent.trim(); liveEl.remove(); liveEl=null; if(t) showFinal(t); } prevWords=[]; }
-$('recBtn').onclick=()=>live?stop():start();
-$('copyLive').onclick=()=>navigator.clipboard.writeText(finals.join('\n')).then(()=>toast('اتنسخ'));
-$('dlLive').onclick=()=>save('transcript.txt', finals.join('\n'), 'text/plain;charset=utf-8');
-$('clearLive').onclick=()=>{ finals=[]; tx.innerHTML='<div class="placeholder">اضغط على المايك وابدأ الكلام.<br>النص هيظهر كلمة بكلمة وانت بتتكلم.</div>';
-  ['mFirst','mLat','mEos','mRtf'].forEach(i=>$(i).textContent='—'); actions(); };
-
-/* ───────── file ───────── */
-let result=null, audioURL=null;
-const drop=$('drop');
-['dragenter','dragover'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('over');}));
-['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('over');}));
-drop.addEventListener('drop',ev=>{ const f=ev.dataTransfer.files[0]; if(f) upload(f); });
-$('fileInput').onchange=e=>{ const f=e.target.files[0]; if(f) upload(f); e.target.value=''; };
-
-async function upload(file){
-  const p=current(); if(!p) return;
-  $('fileErr').classList.add('hidden'); $('result').classList.add('hidden');
-  $('busyText').textContent=`جاري تفريغ ${file.name}…`; $('busy').classList.remove('hidden');
-  if(audioURL) URL.revokeObjectURL(audioURL); audioURL=URL.createObjectURL(file);
-  const fd=new FormData(); fd.append('file',file); fd.append('provider',p.id); fd.append('response_format','json');
-  try{
-    const r=await fetch('/v1/transcriptions',{method:'POST',body:fd,headers:authHeaders()});
-    const body=await r.json().catch(()=>({error:{message:r.statusText}}));
-    if(!r.ok) throw new Error((body.error&&body.error.message)||body.detail||r.statusText);
-    result=body; render();
-  }catch(e){ $('fileErr').textContent='التفريغ ما نجحش: '+e.message; $('fileErr').classList.remove('hidden'); }
-  finally{ $('busy').classList.add('hidden'); }
+function stopMic() { cancelAnimationFrame(meterRaf); level = 0; if (media) media.getTracks().forEach((t) => t.stop()); if (actx) actx.close().catch(() => {}); media = actx = node = null; meter.querySelectorAll('i').forEach((b) => { b.style.height = '10%'; }); }
+function teardown() {
+  live = false; clearInterval(tick); stopMic(); ws = null; recUI(false); $('rec').disabled = false;
+  if (liveEl) { const t = liveEl.textContent.trim(); liveEl.remove(); liveEl = null; if (t) showFinal(t); }
+  prevWords = []; liveTiles();
 }
-function render(){
-  $('rName').textContent=result.filename||'audio';
-  $('rMeta').textContent=`${clock(result.duration_s)} · اتفرّغ في ${result.processing_s.toFixed(1)} ث · ${result.segments.length} مقطع`;
-  $('audio').src=audioURL;
-  const rows=$('rows'); rows.innerHTML='';
-  if(!result.segments.length) rows.innerHTML='<div class="placeholder" style="padding:40px">مفيش كلام في الملف.</div>';
-  result.segments.forEach((s,i)=>{ const el=document.createElement('div'); el.className='row'; el.dataset.i=i;
-    el.innerHTML=`<span class="ts">${clock(s.start)} – ${clock(s.end)}</span><span class="tx"></span>`; el.querySelector('.tx').textContent=s.text;
-    el.onclick=()=>{ const a=$('audio'); a.currentTime=s.start; a.play(); }; rows.appendChild(el); });
-  $('result').classList.remove('hidden');
-}
-$('audio').ontimeupdate=()=>{ if(!result) return; const t=$('audio').currentTime;
-  document.querySelectorAll('.row').forEach(el=>{ const s=result.segments[el.dataset.i]; const on=t>=s.start&&t<s.end;
-    if(on && !el.classList.contains('on')) el.scrollIntoView({block:'nearest',behavior:'smooth'}); el.classList.toggle('on',on); }); };
-const pad=(n,w=2)=>String(n).padStart(w,'0');
-const stamp=(sec,sep)=>{ const t=Math.round(sec*1000); return `${pad(Math.floor(t/3600000))}:${pad(Math.floor(t/60000)%60)}:${pad(Math.floor(t/1000)%60)}${sep}${pad(t%1000,3)}`; };
-const base=()=>(result.filename||'transcript').replace(/\.[^.]+$/,'');
-$('rCopy').onclick=()=>navigator.clipboard.writeText(result.text).then(()=>toast('اتنسخ'));
-document.querySelectorAll('[data-fmt]').forEach(b=>b.onclick=()=>{ const S=result.segments;
-  ({ txt:()=>save(base()+'.txt', S.map(s=>s.text).join('\n'), 'text/plain;charset=utf-8'),
-     srt:()=>save(base()+'.srt', S.map((s,i)=>`${i+1}\n${stamp(s.start,',')} --> ${stamp(s.end,',')}\n${s.text}\n`).join('\n'), 'application/x-subrip;charset=utf-8'),
-     vtt:()=>save(base()+'.vtt', 'WEBVTT\n\n'+S.map(s=>`${stamp(s.start,'.')} --> ${stamp(s.end,'.')}\n${s.text}\n`).join('\n'), 'text/vtt;charset=utf-8'),
-     json:()=>save(base()+'.json', JSON.stringify(result,null,2), 'application/json') })[b.dataset.fmt](); });
+$('rec').onclick = () => live ? stopRec() : startRec();
+$('copyLive').onclick = () => finals.length ? navigator.clipboard.writeText(finals.join('\n')).then(() => toast('اتنسخ'), () => toast('النسخ مش متاح هنا')) : toast('لسه مافيش نص');
+$('dlLive').onclick = () => finals.length ? save('transcript.txt', finals.join('\n'), 'text/plain;charset=utf-8') : toast('لسه مافيش نص');
+$('clearLive').onclick = () => { finals = []; tx.innerHTML = '<div class="placeholder">دوس ابدأ التسجيل واتكلم. النص هيظهر كلمة بكلمة.</div>'; lat = []; rtfs = []; firstTok = eosMs = null; liveTiles(); };
 
+/* ════════════════ STT: file ════════════════ */
+let result = null, audioURL = null;
+const ALLOWED_EXT = ['wav', 'mp3', 'm4a', 'ogg', 'oga', 'opus', 'flac', 'webm', 'mp4', 'aac', 'wma', 'mkv'];
+const drop = $('drop'), fin = $('fileInput');
+['dragenter', 'dragover'].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.dataset.over = 'true'; }));
+['dragleave', 'drop'].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.dataset.over = 'false'; }));
+drop.addEventListener('drop', (ev) => { const f = ev.dataTransfer.files[0]; if (f) upload(f); });
+drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fin.click(); } });
+fin.onchange = (e) => { const f = e.target.files[0]; if (f) upload(f); e.target.value = ''; };
+async function upload(file) {
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  if (!ALLOWED_EXT.includes(ext) && !/^(audio|video)\//.test(file.type)) { $('fileErr').textContent = `الملف ده مش صوت أو فيديو (${file.name})`; return; }
+  $('fileErr').textContent = ''; $('rows').innerHTML = `<div class="empty">بيفرّغ ${esc(file.name)}…</div>`;
+  if (audioURL) URL.revokeObjectURL(audioURL); audioURL = URL.createObjectURL(file);
+  const fd = new FormData(); fd.append('file', file); fd.append('provider', $('stt-provider').value); fd.append('response_format', 'json');
+  const t = performance.now();
+  try {
+    const r = await fetch('/v1/transcriptions', { method: 'POST', body: fd, headers: auth() });
+    const body = await r.json().catch(() => ({ error: { message: r.statusText } }));
+    if (!r.ok) throw new Error((body.error && body.error.message) || r.statusText);
+    result = body; result._roundtrip = performance.now() - t; renderFile();
+  } catch (e) { $('fileErr').textContent = 'التفريغ ما نجحش: ' + e.message; $('rows').innerHTML = '<div class="empty">—</div>'; }
+}
+function renderFile() {
+  $('fileInfo').hidden = false;
+  $('rName').textContent = result.filename || 'audio';
+  $('rMeta').textContent = `${result.segments.length} جملة`;
+  $('audio').src = audioURL;
+  const rows = $('rows'); rows.innerHTML = '';
+  if (!result.segments.length) rows.innerHTML = '<div class="empty">مافيش كلام في الملف.</div>';
+  result.segments.forEach((s, i) => {
+    const el = document.createElement('div'); el.className = 'seg-row'; el.dataset.i = i;
+    el.innerHTML = `<span class="ts">${clock(s.start)} → ${clock(s.end)}</span><span></span>`; el.lastChild.textContent = s.text;
+    el.onclick = () => { const a = $('audio'); a.currentTime = s.start; a.play(); }; rows.appendChild(el);
+  });
+  const rtf = result.rtf || (result.processing_s / result.duration_s);
+  $('file-tiles').innerHTML = tileHTML([
+    ['طول الصوت', clock(result.duration_s), `${f2(result.duration_s)} ثانية`, null],
+    ['وقت المعالجة', `${f2(result.processing_s)}<small> s</small>`, `رايح جاي ${f2(result._roundtrip / 1000)} s (مع الرفع)`, null],
+    ['RTF', rtf.toFixed(3), `أسرع من الصوت ${f0(1 / rtf)}×`, rtf < 0.2 ? ['ok', 'سريع'] : ['warn', 'تقيل']],
+    ['جمل', String(result.segments.length), 'متقسم عند السكوت', null],
+  ]);
+}
+$('audio').ontimeupdate = () => {
+  if (!result) return; const t = $('audio').currentTime;
+  document.querySelectorAll('.seg-row').forEach((el) => { const s = result.segments[el.dataset.i]; const on = t >= s.start && t < s.end;
+    if (on && !el.classList.contains('on')) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); el.classList.toggle('on', on); });
+};
+const pad = (n, w = 2) => String(n).padStart(w, '0');
+const stamp = (sec, sep) => { const t = Math.round(sec * 1000); return `${pad(Math.floor(t / 3600000))}:${pad(Math.floor(t / 60000) % 60)}:${pad(Math.floor(t / 1000) % 60)}${sep}${pad(t % 1000, 3)}`; };
+const base = () => (result.filename || 'transcript').replace(/\.[^.]+$/, '');
+$('rCopy').onclick = () => navigator.clipboard.writeText(result.text).then(() => toast('اتنسخ'), () => toast('النسخ مش متاح هنا'));
+document.querySelectorAll('[data-fmt]').forEach((b) => b.onclick = () => {
+  if (!result) return; const S = result.segments;
+  ({ txt: () => save(base() + '.txt', S.map((s) => s.text).join('\n'), 'text/plain;charset=utf-8'),
+     srt: () => save(base() + '.srt', S.map((s, i) => `${i + 1}\n${stamp(s.start, ',')} --> ${stamp(s.end, ',')}\n${s.text}\n`).join('\n'), 'application/x-subrip;charset=utf-8'),
+     vtt: () => save(base() + '.vtt', 'WEBVTT\n\n' + S.map((s) => `${stamp(s.start, '.')} --> ${stamp(s.end, '.')}\n${s.text}\n`).join('\n'), 'text/vtt;charset=utf-8'),
+     json: () => save(base() + '.json', JSON.stringify(result, null, 2), 'application/json') })[b.dataset.fmt]();
+});
+
+/* ════════════════ TTS ════════════════ */
+let ttsProviders = [], ttsModel = null, compare = false, emotion = '';
+const ERR = {
+  empty_text: 'اكتب نص الأول', text_too_long: 'النص أطول من المسموح', digits_not_supported: 'اكتب الأرقام بالحروف (مثلًا: خمسة وعشرين)',
+  bad_tag: 'فيه tag مش معروف أو في مكان غلط', bad_emotion: 'الإحساس مش مظبوط', unsupported_chars: 'فيه حروف الموديل مايعرفهاش',
+  unknown_voice: 'الصوت ده مش موجود في الموديل ده', unknown_provider: 'الموديل مش موجود', bad_speed: 'السرعة برّه الحدود',
+  bad_steps: 'الجودة برّه الحدود', busy: 'لسه بيتكلم', tts_disabled: 'تحويل النص لصوت مش مفعّل على السيرفر', server_error: 'حصل خطأ في السيرفر',
+};
+async function loadTts() {
+  if (!health || !health.tts || !health.tts.enabled) { $('tts-hint').textContent = 'تحويل النص لصوت مش مفعّل على السيرفر ده.'; renderVoices(); return; }
+  ttsProviders = await getJSON('/v1/tts/providers');
+  const saved = store.get('ttsModel');
+  ttsModel = (ttsProviders.find((p) => p.id === saved) || ttsProviders.find((p) => p.default) || ttsProviders[0] || {}).id;
+  const caps = (ttsProviders[0] || {}).capabilities || { emotions: [], events: [] };
+  $('emotions').innerHTML = ['', ...caps.emotions].map((e) => `<button class="chip" data-emo="${e}" aria-pressed="${e === emotion}">${e || 'بدون'}</button>`).join('');
+  $('events').innerHTML = caps.events.map((e) => `<button class="chip ev" data-ev="${e}">+ ${e}</button>`).join('');
+  renderModels(); renderVoices(); validate();
+}
+function renderModels() {
+  const btns = ttsProviders.map((p) => `<button data-m="${esc(p.id)}" aria-pressed="${!compare && p.id === ttsModel}">${esc(p.title)}</button>`);
+  if (ttsProviders.length > 1) btns.push(`<button data-m="__cmp" aria-pressed="${compare}">مقارنة</button>`);
+  $('tts-models').innerHTML = btns.join('');
+  const prov = ttsProviders.find((p) => p.id === ttsModel);
+  const savedV = store.get('ttsVoice');
+  $('tts-voice').innerHTML = (prov ? prov.voices : []).map((v) => `<option value="${esc(v.id)}">${esc(v.title)}${v.kind === 'trained' ? ' · مدرّب' : ''}</option>`).join('');
+  if (prov && prov.voices.some((v) => v.id === savedV)) $('tts-voice').value = savedV;
+}
+$('tts-models').onclick = (e) => {
+  const b = e.target.closest('[data-m]'); if (!b) return;
+  if (b.dataset.m === '__cmp') compare = !compare; else { compare = false; ttsModel = b.dataset.m; store.set('ttsModel', ttsModel); }
+  renderModels();
+};
+$('tts-voice').onchange = () => store.set('ttsVoice', $('tts-voice').value);
+$('emotions').onclick = (e) => { const c = e.target.closest('[data-emo]'); if (!c) return; emotion = c.dataset.emo;
+  $('emotions').querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === c))); validate(); };
+const txt = $('txt');
+$('events').onclick = (e) => {
+  const c = e.target.closest('[data-ev]'); if (!c) return;
+  const tag = `<${c.dataset.ev}>`, s = txt.selectionStart ?? txt.value.length, en = txt.selectionEnd ?? s;
+  const ins = (s > 0 && txt.value[s - 1] !== ' ' ? ' ' : '') + tag + ' ';
+  txt.value = txt.value.slice(0, s) + ins + txt.value.slice(en); txt.focus(); txt.selectionStart = txt.selectionEnd = s + ins.length; validate();
+};
+function validate() {
+  const v = txt.value.trim(), caps = (ttsProviders[0] || {}).capabilities || { emotions: [], events: [] };
+  $('txt-count').textContent = `${v.length} حرف`;
+  let err = '';
+  if (!v) err = ERR.empty_text;
+  else {                                         /* digits are fine: the server reads them as words */
+    const bad = [...v.matchAll(/<([^<>]*)>/g)].map((m) => m[1].trim().toLowerCase().replace(/[\s_]+/g, '-')).filter((t) => !caps.events.includes(t) && !caps.emotions.includes(t));
+    if (bad.length) err = `tag مش معروف: <${bad[0]}>`;
+  }
+  $('txt-err').textContent = err;
+  return !err;
+}
+txt.addEventListener('input', validate);
+$('speed').oninput = () => { $('speed-v').textContent = Number($('speed').value).toFixed(2) + '×'; };
+
+/* ── playback (WebAudio): chunks are scheduled back to back as they arrive ── */
+let pctx = null, pgain = null, panalyser = null;
+/* The context runs at the stream's own sample rate: if the browser resampled every 0.2 s frame on its own
+   (44.1/24 kHz into a 48 kHz context), each frame edge would click ("tak tak" every 200 ms). */
+function playerCtx(sr) {
+  if (pctx && sr && pctx.sampleRate !== sr) { pctx.close().catch(() => {}); pctx = null; }
+  if (!pctx) {
+    try { pctx = sr ? new AudioContext({ sampleRate: sr }) : new AudioContext(); } catch { pctx = new AudioContext(); }
+    pgain = pctx.createGain(); panalyser = pctx.createAnalyser(); panalyser.fftSize = 1024; pgain.connect(panalyser); panalyser.connect(pctx.destination);
+  }
+  if (pctx.state === 'suspended') pctx.resume();
+  return pctx;
+}
+let tws = null, twsReady = null, run = null, runs = [];
+function ttsSocket() {
+  if (tws && tws.readyState === 1) return Promise.resolve(tws);
+  if (twsReady) return twsReady;
+  twsReady = new Promise((resolve, reject) => {
+    const q = new URLSearchParams(); if (key()) q.set('api_key', key());
+    const s = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/v1/tts/stream?${q}`);
+    s.binaryType = 'arraybuffer';
+    let pending = null;
+    s.onmessage = (e) => {
+      if (e.data instanceof ArrayBuffer) {
+        if (run && pending) { onFrame(pending, e.data); if (--pending.left <= 0) pending = null; }
+        return;
+      }
+      const m = JSON.parse(e.data);
+      if (m.type === 'ready') { tws = s; twsReady = null; resolve(s); }
+      else if (m.type === 'start') onStart(m);
+      else if (m.type === 'chunk') pending = { ...m, left: m.frames || 1, rec: null };
+      else if (m.type === 'done') onDone(m);
+      else if (m.type === 'error') onTtsError(m);
+    };
+    s.onclose = (ev) => {
+      tws = null; twsReady = null;
+      const why = { 4401: 'مفتاح الـ API غلط', 4408: null, 4429: 'السيرفر مشغول، جرّب كمان شوية', 4503: ERR.tts_disabled, 1011: ERR.server_error }[ev.code];
+      if (why) { toast(why); reject(new Error(why)); }
+      if (run && !run.finished) finishRun(true);
+    };
+    s.onerror = () => { reject(new Error('فشل الاتصال')); };
+  });
+  return twsReady;
+}
+const ttsState = (s, t) => { $('tts-state').dataset.s = s; $('tts-state-t').textContent = t; };
+function newRun(providerId, req) {
+  return { providerId, req, title: (ttsProviders.find((p) => p.id === providerId) || {}).title || providerId, voice: req.voice,
+    sent: performance.now(), chunks: [], pcm: [], sr: 44100, nextAt: 0, startAt: null, audioS: 0, stalls: 0, stallMs: 0, finished: false, at: new Date() };
+}
+async function speakOnce(providerId) {
+  const req = { type: 'speak', text: txt.value.trim(), provider: providerId, voice: $('tts-voice').value || undefined, emotion: emotion || undefined,
+    speed: Number($('speed').value), steps: Number($('steps').value), first_chunk_words: Number($('first').value) };
+  const prov = ttsProviders.find((p) => p.id === providerId);
+  if (prov && req.voice && !prov.voices.some((v) => v.id === req.voice)) req.voice = undefined;
+  const s = await ttsSocket();
+  run = newRun(providerId, req);
+  return new Promise((resolve) => { run.resolve = resolve; s.send(JSON.stringify(req)); ttsState('gen', 'بيولّد أول قطعة…'); });
+}
+function onStart(m) {
+  if (!run) return;
+  run.id = m.id; run.sr = m.sample_rate; run.planned = m.chunks; run.voice = m.voice;
+  const ctx = playerCtx(run.sr); run.nextAt = 0; run.ctxT0 = ctx.currentTime; run.perfT0 = performance.now();
+  renderTranscript(m.chunks);
+}
+/* every 0.2 s frame is scheduled the moment it lands, so playback starts before a chunk has fully downloaded */
+const ctxToRun = (t) => (t - run.ctxT0) * 1000 + (run.perfT0 - run.sent);
+function onFrame(p, buf) {
+  if (!buf.byteLength) return;
+  const ctx = playerCtx(), now = performance.now();
+  const i16 = new Int16Array(buf), f32 = new Float32Array(i16.length);
+  for (let i = 0; i < i16.length; i++) f32[i] = i16[i] / 32768;
+  const ab = ctx.createBuffer(1, f32.length, run.sr); ab.copyToChannel(f32, 0);
+  const src = ctx.createBufferSource(); src.buffer = ab; src.connect(pgain);
+  const tNow = ctx.currentTime, lead = 0.04, csr = ctx.sampleRate;
+  let at = run.nextAt;
+  const stall = run.startAt !== null && tNow + lead > run.nextAt ? (tNow + lead - run.nextAt) * 1000 : 0;
+  if (run.startAt === null || stall > 0) at = tNow + lead;
+  at = Math.round(at * csr) / csr;          // frames join exactly on a sample: no gap, no overlap
+  if (stall > 1) { run.stalls++; run.stallMs += stall; }
+  if (run.startAt === null) { run.startAt = at; run.ttfa = now - run.sent + lead * 1000; }
+  src.start(at);
+  (run.sources = run.sources || []).push(src);
+  if (!p.rec) {
+    p.rec = { ...p, arrived: now - run.sent, stallMs: 0, ctxStart: at };
+    delete p.rec.rec; delete p.rec.left;
+    run.chunks.push(p.rec);
+    ttsState('play', `بيتكلم · قطعة ${run.chunks.length} من ${run.planned.length}`);
+  }
+  const c = p.rec;
+  c.stallMs += stall > 1 ? stall : 0;
+  c.ctxEnd = at + ab.duration;
+  c.playStart = ctxToRun(c.ctxStart); c.playEnd = ctxToRun(c.ctxEnd);
+  run.pcm.push(i16); run.audioS += ab.duration; run.nextAt = at + ab.duration;
+  if (p.left <= 1 || run.chunks.length === 1 && c.ctxEnd - c.ctxStart < 0.25) showRun(run, false);
+}
+function onDone(m) { if (!run) return; run.server = m; run.cancelled = m.cancelled; finishRun(false); }
+function onTtsError(m) {
+  if (run && !run.chunks.length && !run.finished) { run.finished = true; ttsState('error', ERR[m.code] || m.message); $('txt-err').textContent = m.message; resetGo(); run.resolve && run.resolve(null); run = null; return; }
+  toast(ERR[m.code] || m.message);
+}
+function finishRun(broken) {
+  const r = run; if (!r || r.finished) return; r.finished = true;
+  const wait = Math.max(0, (r.nextAt - (pctx ? pctx.currentTime : 0)) * 1000);
+  setTimeout(() => {
+    ttsState(broken ? 'error' : 'idle', broken ? 'الاتصال اتقطع' : r.cancelled ? 'اتلغى' : `خلص · ${r.chunks.length} قطع`);
+    addHist(r); showRun(r, true); r.resolve && r.resolve(r);
+  }, wait);
+}
+
+/* ── transcript + progress follow the real playback clock ── */
+function renderTranscript(chunks) {
+  let idx = 0;
+  $('transcript').innerHTML = chunks.map((c, ci) => c.split(/\s+/).map((w) => /^<[a-z-]+>$/.test(w) ? `<span class="tag">${esc(w)}</span> ` : `<span class="w" data-c="${ci}" data-i="${idx++}">${esc(w)}</span> `).join('')).join('');
+}
+(function followPlayback() {
+  requestAnimationFrame(followPlayback);
+  const r = run; if (!r || !pctx || r.startAt === null) return;
+  const t = pctx.currentTime;
+  let played = 0, cur = null;
+  for (const c of r.chunks) { if (t >= c.ctxEnd) played += c.audio_s; else if (t >= c.ctxStart) { played += t - c.ctxStart; cur = c; } }
+  const total = r.chunks.reduce((a, c) => a + c.audio_s, 0), est = r.planned ? total : total;
+  $('prog').style.width = `${Math.min(100, est ? (played / est) * 100 : 0)}%`;
+  $('buf').style.width = `${r.planned ? Math.min(100, (r.chunks.length / r.planned.length) * 100) : 0}%`;
+  $('time').textContent = `${f2(played)} / ${f2(total)} s`;
+  document.querySelectorAll('#transcript .w').forEach((w) => {
+    const ci = +w.dataset.c, c = r.chunks[ci]; if (!c) return w.classList.remove('on');
+    const words = [...document.querySelectorAll(`#transcript .w[data-c="${ci}"]`)], k = words.indexOf(w);
+    const frac = t >= c.ctxEnd ? 1 : t < c.ctxStart ? 0 : (t - c.ctxStart) / (c.ctxEnd - c.ctxStart);
+    w.classList.toggle('on', k < Math.ceil(frac * words.length));
+  });
+  if (panalyser) {
+    const buf = new Uint8Array(panalyser.fftSize); panalyser.getByteTimeDomainData(buf);
+    let s = 0; for (const v of buf) { const x = (v - 128) / 128; s += x * x; }
+    if (!live) level = Math.min(1, Math.sqrt(s / buf.length) * 4.5);
+  }
+})();
+
+/* ── performance ── */
+function showRun(r, final) {
+  const n = r.chunks.length; if (!n) return;
+  const gen = r.chunks.reduce((a, c) => a + c.gen_ms + c.vocoder_ms, 0), rtf = gen / 1000 / Math.max(r.audioS, 1e-6);
+  const serverFirst = r.chunks[0].ready_ms, net = r.chunks[0].arrived - r.chunks[0].ready_ms;
+  $('tiles').innerHTML = tileHTML([
+    ['أول صوت عندك (TTFA)', msv(r.ttfa), `السيرفر جهّزه في ${f0(serverFirst)} ms`, r.ttfa < 600 ? ['ok', 'ممتاز'] : r.ttfa < 1500 ? ['warn', 'مقبول'] : ['bad', 'بطيء']],
+    ['RTF', rtf.toFixed(3), `أسرع من الكلام ${f0(1 / rtf)}×`, rtf < 0.3 ? ['ok', 'سريع'] : ['warn', 'تقيل']],
+    ['طول الصوت', `${f2(r.audioS)}<small> s</small>`, `${n} من ${r.planned ? r.planned.length : n} قطع`, null],
+    ['وقت التوليد', `${f0(gen)}<small> ms</small>`, `${r.req.steps} خطوات · ${Number(r.req.speed).toFixed(2)}×`, null],
+    ['توقف التشغيل', String(r.stalls), r.stalls ? `إجمالي ${f0(r.stallMs)} ms سكوت` : 'مافيش تقطيع', r.stalls ? ['bad', 'تقطيع'] : ['ok', 'سلس']],
+    ['الشبكة', msv(Math.max(0, net)), 'من جاهزية القطعة لحد ما وصلت', null],
+  ]);
+  $('perf-sub').textContent = `${r.title} · ${r.voice || ''}${final && r.cancelled ? ' · اتلغى' : ''}`;
+  $('chunks').innerHTML = r.chunks.map((c, i) => {
+    const st = i === 0 ? '<span class="badge ok">أول صوت</span>' : c.stallMs > 1 ? `<span class="badge bad">اتأخرت ${f0(c.stallMs)} ms</span>` : '<span class="badge ok">في الوقت</span>';
+    return `<tr><td class="num">${i + 1}</td><td>${esc(c.text)}</td><td class="num">${c.words}</td><td class="num">${f0(c.ready_ms)} ms</td><td class="num">${f0(c.arrived)} ms</td><td class="num">${f0(c.queue_ms)} ms</td><td class="num">${f0(c.gen_ms)} ms</td><td class="num">${f0(c.vocoder_ms)} ms</td><td class="num">${f2(c.audio_s)} s</td><td class="num">${c.rtf.toFixed(3)}</td><td>${st}</td></tr>`;
+  }).join('');
+  drawTimeline(r);
+}
+function drawTimeline(r) {
+  const svg = $('timeline'), W = 900, rowH = 26, top = 26, left = 40, right = 16, n = r.chunks.length;
+  const H = top + n * rowH + 30, maxT = Math.max(...r.chunks.map((c) => c.playEnd)) * 1.03;
+  const x = (ms) => W - right - (ms / maxT) * (W - left - right);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const C = { line: css('--line'), strong: css('--line-strong'), soft: css('--accent-soft'), acc: css('--accent'), muted: css('--muted'), bad: css('--bad') };
+  let s = '';
+  const step = maxT > 12000 ? 2000 : maxT > 5000 ? 1000 : 500;
+  for (let t = 0; t <= maxT; t += step) {
+    s += `<line x1="${x(t)}" x2="${x(t)}" y1="${top - 6}" y2="${H - 24}" stroke="${C.line}"/>`;
+    s += `<text x="${x(t)}" y="${H - 8}" fill="${C.muted}" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace">${(t / 1000).toFixed(t % 1000 ? 1 : 0)}s</text>`;
+  }
+  r.chunks.forEach((c, k) => {
+    const y = top + k * rowH, genStart = c.ready_ms - c.gen_ms - c.vocoder_ms;
+    if (k === 0) s += `<rect x="${x(Math.max(0, genStart))}" y="${y + 4}" width="${Math.max(2, x(0) - x(Math.max(0, genStart)))}" height="16" rx="4" fill="${C.strong}"/>`;
+    s += `<rect x="${x(c.ready_ms)}" y="${y + 4}" width="${Math.max(2, x(genStart) - x(c.ready_ms))}" height="16" rx="4" fill="${C.soft}" stroke="${C.acc}" stroke-width="0.6"/>`;
+    if (c.stallMs > 1) s += `<rect x="${x(c.playStart)}" y="${y + 9}" width="${Math.max(2, x(c.playStart - c.stallMs) - x(c.playStart))}" height="6" rx="2" fill="${C.bad}"/>`;
+    s += `<rect x="${x(c.playEnd)}" y="${y + 4}" width="${Math.max(2, x(c.playStart) - x(c.playEnd))}" height="16" rx="4" fill="${C.acc}"/>`;
+    s += `<text x="${W - 6}" y="${y + 16}" fill="${C.muted}" font-size="11" text-anchor="end" font-family="IBM Plex Mono, monospace">${k + 1}</text>`;
+  });
+  if (r.ttfa != null) { const tx_ = x(r.ttfa); s += `<line x1="${tx_}" x2="${tx_}" y1="${top - 14}" y2="${H - 24}" stroke="${C.acc}" stroke-dasharray="3 3"/><text x="${tx_ - 4}" y="${top - 12}" fill="${C.acc}" font-size="11" font-family="IBM Plex Mono, monospace">TTFA ${f0(r.ttfa)} ms</text>`; }
+  svg.innerHTML = s;
+}
+
+/* ── generate / cancel / history ── */
+const go = $('go');
+function resetGo() { go.dataset.busy = 'false'; $('go-t').textContent = 'ولّد واسمع'; }
+go.onclick = async () => {
+  if (go.dataset.busy === 'true') {
+    if (tws && tws.readyState === 1 && run && !run.finished) tws.send(JSON.stringify({ type: 'cancel' }));
+    if (run) { (run.sources || []).forEach((s) => { try { s.stop(); } catch {} }); run.nextAt = 0; run.cancelled = true; }
+    return;
+  }
+  if (!validate()) { txt.focus(); return; }
+  if (!ttsProviders.length) return toast(ERR.tts_disabled);
+  go.dataset.busy = 'true'; $('go-t').textContent = 'إيقاف';
+  $('cmp').innerHTML = '';
+  try {
+    if (compare) {
+      const runs = [];                     // every model in turn, same text and settings
+      for (const p of ttsProviders) {
+        const r = await speakOnce(p.id); if (!r || r.cancelled) return;
+        runs.push(r);
+      }
+      const cell = (r) => `<div class="tile"><div class="k"><span>${esc(r.title)}</span></div><div class="v" style="font-size:18px">${f0(r.ttfa)}<small> ms</small></div><div class="s">RTF ${(r.chunks.reduce((s, c) => s + c.gen_ms + c.vocoder_ms, 0) / 1000 / r.audioS).toFixed(3)} · ${r.stalls} توقف · ${f2(r.audioS)} s</div></div>`;
+      $('cmp').innerHTML = `<div class="tiles" style="margin-top:10px">${runs.map(cell).join('')}</div>`;
+    } else await speakOnce(ttsModel);
+  } catch (e) { ttsState('error', e.message); toast(e.message); }
+  finally { resetGo(); }
+};
+function wavBlob(r) {
+  const n = r.pcm.reduce((a, p) => a + p.length, 0), buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, r.sr, true); v.setUint32(28, r.sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  let o = 44; for (const p of r.pcm) { new Int16Array(buf, o, p.length).set(p); o += p.length * 2; }
+  return new Blob([buf], { type: 'audio/wav' });
+}
+$('dlTts').onclick = () => { const r = runs[0]; if (!r) return toast('لسه مافيش صوت'); save(`sada-${r.providerId}-${r.voice}.wav`, wavBlob(r)); };
+function addHist(r) {
+  runs.unshift(r); if (runs.length > 10) runs.pop();
+  $('hist').innerHTML = runs.map((h, i) => `<button data-h="${i}"><span class="t">${esc(h.req.text)}</span><span class="m">${f0(h.ttfa || 0)} ms · ${f2(h.audioS)} s</span><span class="d">${esc(h.title)} · ${esc(h.voice || '')} · ${h.at.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}</span></button>`).join('');
+}
+$('hist').onclick = (e) => {
+  const b = e.target.closest('[data-h]'); if (!b) return; const r = runs[+b.dataset.h];
+  const a = new Audio(URL.createObjectURL(wavBlob(r))); a.play().catch(() => {}); showRun(r, true); renderTranscript(r.planned || r.chunks.map((c) => c.text));
+};
+
+/* ════════════════ VOICES ════════════════ */
+function renderVoices() {
+  const list = [];
+  ttsProviders.forEach((p) => p.voices.forEach((v) => list.push({ ...v, provider: p.id, providerTitle: p.title })));
+  $('v-count').textContent = list.length ? `${list.length} صوت` : '';
+  const kind = { trained: ['ok', 'مدرّب'], preset: ['idle', 'جاهز'], profile: ['warn', 'منسوخ'] };
+  $('voice-list').innerHTML = list.length ? list.map((v) => `<div class="voice"><div class="top"><div class="av" aria-hidden="true"></div><div style="min-width:0"><div class="nm">${esc(v.title)}</div><div class="meta">${esc(v.providerTitle)}</div></div><span style="margin-inline-start:auto" class="badge ${kind[v.kind][0]}">${kind[v.kind][1]}</span></div><div><button class="btn2" data-try="${esc(v.provider)}|${esc(v.id)}">جرّب</button></div></div>`).join('')
+    : '<div class="empty">مافيش أصوات (تحويل النص لصوت مش مفعّل).</div>';
+}
+$('voice-list').onclick = (e) => {
+  const b = e.target.closest('[data-try]'); if (!b) return;
+  const [p, v] = b.dataset.try.split('|'); compare = false; ttsModel = p; store.set('ttsModel', p); store.set('ttsVoice', v); renderModels(); $('tts-voice').value = v; location.hash = 'tts';
+};
+
+/* ════════════════ 3D pearl ════════════════ */
+function initOrb() {
+  if (!window.THREE) throw new Error('three.js not loaded');
+  const canvas = document.createElement('canvas'); canvas.id = 'orb'; canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', 'كرة بتتحرك مع الصوت');
+  $('slot-tts').appendChild(canvas);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100); cam.position.z = 5.4;
+  const noise = `vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;} vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
+    vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);} vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+    float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);
+      vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
+      i=mod289(i);vec4 p=permute(permute(permute(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+      float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);
+      vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+      vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+      vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+      vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+      vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}`;
+  const uni = { uTime: { value: 0 }, uAmp: { value: 0 }, uA: { value: new THREE.Color() }, uB: { value: new THREE.Color() } };
+  const mat = new THREE.ShaderMaterial({ uniforms: uni,
+    vertexShader: noise + `uniform float uTime; uniform float uAmp; varying vec3 vN; varying vec3 vV; varying float vD;
+      void main(){ float n1=snoise(normal*1.4+vec3(uTime*.28)); float n2=snoise(normal*3.6+vec3(uTime*1.1));
+        float d=.05*n1+uAmp*(.20*n2+.10*n1); vD=d; vec3 p=position+normal*d;
+        vN=normalize(normalMatrix*normal); vec4 mv=modelViewMatrix*vec4(p,1.); vV=-mv.xyz; gl_Position=projectionMatrix*mv; }`,
+    fragmentShader: `uniform vec3 uA; uniform vec3 uB; uniform float uAmp; varying vec3 vN; varying vec3 vV; varying float vD;
+      void main(){ vec3 n=normalize(vN); vec3 v=normalize(vV); float f=pow(1.-max(dot(n,v),0.),2.4);
+        float k=clamp(.55-.45*n.y+vD*3.,0.,1.); vec3 base=mix(uA,uB,k);
+        vec3 iri=vec3(.5+.5*sin(6.*f),.5+.5*sin(6.*f+2.1),.5+.5*sin(6.*f+4.2));
+        vec3 col=mix(base,iri,f*.22)+f*.35*(.6+uAmp); float spec=pow(max(dot(reflect(-normalize(vec3(-.4,.6,1.)),n),v),0.),24.);
+        gl_FragColor=vec4(col+spec*.35,1.); }` });
+  const mesh = new THREE.Mesh(new THREE.IcosahedronGeometry(1.15, 48), mat);
+  scene.add(mesh);
+  const colors = () => { uni.uA.value.set(css('--orb-a') || '#e3f4f2'); uni.uB.value.set(css('--accent') || '#0D6E6E'); };
+  colors();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', colors);
+  new MutationObserver(colors).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  let amp = 0; const t0 = performance.now();
+  (function frame(now) {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (w && h && (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio()))) {
+      renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    }
+    amp += (level - amp) * 0.2;
+    const t = (now - t0) / 1000;
+    uni.uTime.value = reduce ? 0 : t; uni.uAmp.value = reduce ? amp * 0.3 : amp;
+    mesh.scale.setScalar(1 + amp * 0.06 + (reduce ? 0 : Math.sin(t * 1.3) * 0.012));
+    if (!reduce) { mesh.rotation.y = t * 0.12; mesh.rotation.x = Math.sin(t * 0.2) * 0.15; }
+    if (w && h) renderer.render(scene, cam);
+    requestAnimationFrame(frame);
+  })(t0);
+}
+try { initOrb(); } catch (e) { const fb = document.createElement('div'); fb.className = 'orb-fallback'; fb.innerHTML = '<div></div>'; $('slot-tts').appendChild(fb); }
+
+liveTiles();
+route();
 boot();
 })();
 </script>

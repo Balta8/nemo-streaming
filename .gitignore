@@ -7,3 +7,20 @@ venv/
 models/
 *.nemo
 config/providers.json
+
+smoke_tts/
+
+# training: code and docs are tracked; data, audio, secrets and run outputs are not
+*.session
+*.session-journal
+training/**/.env
+*.wav
+*.log
+training/supertonic/bot_uploaded.txt
+training/supertonic/**/index.html
+training/supertonic/*/
+!training/supertonic/lexicon/
+training/data_gen/production-*/
+training/data_gen/*.jsonl
+training/data_gen/*.meta.json
+training/data_gen/*.review.html

@@ -1,4 +1,4 @@
-"""FastAPI application: `uvicorn stt_service.main:app`."""
+"""FastAPI application: `uvicorn speech_service.main:app`."""
 
 import logging
 from contextlib import asynccontextmanager
@@ -11,12 +11,15 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
 
-from stt_service.api.routes import ApiError, router
-from stt_service.config import settings
-from stt_service.stt.registry import registry
+from speech_service.api.routes import ApiError, router
+from speech_service.api.tts_routes import router as tts_router
+from speech_service.config import settings
+from speech_service.stt.registry import registry
+from speech_service.tts.registry import tts_registry
+from speech_service.tts.service import SpeakError
 
 logging.basicConfig(level=settings.log_level, format="%(asctime)s | %(name)s | %(levelname)s | %(message)s")
-logger = logging.getLogger("stt_service")
+logger = logging.getLogger("speech_service")
 UI = Path(__file__).parent / "ui" / "index.html"
 
 
@@ -29,14 +32,17 @@ async def lifespan(app: FastAPI):
             await registry.get(pid).transcribe(np.zeros(16000, dtype=np.float32))
         except Exception as e:
             logger.warning(f"warm-up of {pid} failed: {e}")
-    logger.info(f"ready: {registry.loaded_ids()} loaded, default {registry.default_id}")
+    tts_registry.configure()                               # TTS is optional: no TTS_PROVIDERS_FILE = off
+    await run_in_threadpool(tts_registry.preload)          # engines warm themselves up while loading
+    logger.info(f"ready: stt {registry.loaded_ids()} (default {registry.default_id}), "
+                f"tts {tts_registry.loaded_ids()} (default {tts_registry.default_id})")
     yield
 
 
-app = FastAPI(title="Streaming Speech-to-Text",
-              description="Arabic + English streaming speech-to-text (NVIDIA Nemotron, NeMo). "
-                          "Live audio over WebSocket and file upload with timestamps.",
-              version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="Speech Studio",
+              description="Arabic + English speech: streaming speech-to-text (NVIDIA Nemotron, NeMo) and streaming "
+                          "text-to-speech (Supertonic 3, Arabic fine-tune) with per-chunk performance numbers.",
+              version="2.0.0", lifespan=lifespan)
 
 wildcard = "*" in settings.cors_origins
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=not wildcard,
@@ -63,6 +69,12 @@ async def unhandled(_: Request, e: Exception):
 
 
 app.include_router(router)
+app.include_router(tts_router)
+
+
+@app.exception_handler(SpeakError)
+async def speak_error(_: Request, e: SpeakError):
+    return JSONResponse(status_code=e.status, content={"error": {"code": e.code, "message": e.message}})
 
 
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)

@@ -11,6 +11,7 @@ class Metrics:
         self._obs = defaultdict(lambda: deque(maxlen=window))
         self._sums = defaultdict(float)
         self.open_streams = 0
+        self.tts_open_streams = 0
 
     def observe(self, name: str, value: float) -> None:
         with self._lock:
@@ -28,9 +29,15 @@ class Metrics:
         with self._lock:
             self.open_streams = max(0, self.open_streams - 1)
 
+    def tts_stream(self, delta: int) -> None:
+        with self._lock:
+            self.tts_open_streams = max(0, self.tts_open_streams + delta)
+
     def snapshot(self) -> Dict:
         with self._lock:
-            out = {"open_streams": self.open_streams}
+            out = {"open_streams": self.open_streams, "tts_open_streams": self.tts_open_streams}
+            if self._sums.get("tts_audio_s"):
+                out["tts_rtf"] = round(self._sums["tts_compute_s"] / self._sums["tts_audio_s"], 4)
             for k, d in self._obs.items():
                 v = sorted(d)
                 if v:

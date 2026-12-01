@@ -75,6 +75,17 @@ class Settings:
     # ── file transcription ──
     file_split: str = os.getenv("STT_FILE_SPLIT", "vad")             # vad | fixed (fixed needs no torch)
 
+    # ── text-to-speech ──
+    # A JSON file listing the TTS models and their voices (see config/tts.example.json). Empty = TTS is off.
+    tts_providers_file: str = os.getenv("TTS_PROVIDERS_FILE", "")
+    tts_max_chars: int = _int("TTS_MAX_CHARS", 2000, 1, 20000)
+    tts_max_streams: int = _int("TTS_MAX_STREAMS", 32, 1, 10000)
+    tts_stream_idle_s: float = _float("TTS_STREAM_IDLE_S", 120, 1, 3600)
+    tts_min_speed: float = _float("TTS_MIN_SPEED", 0.7, 0.3, 1.0)
+    tts_max_speed: float = _float("TTS_MAX_SPEED", 1.3, 1.0, 3.0)
+    tts_max_steps: int = _int("TTS_MAX_STEPS", 32, 1, 128)
+    tts_max_first_words: int = _int("TTS_MAX_FIRST_WORDS", 8, 0, 64)
+
     # ── security / web ──
     api_keys: List[str] = field(default_factory=lambda: _list("STT_API_KEYS"))
     cors_origins: List[str] = field(default_factory=lambda: _list("STT_CORS_ORIGINS", "*"))
@@ -93,6 +104,8 @@ class Settings:
             raise ValueError("STT_ATT_CONTEXT values must be >= 0")
         if self.providers_file and not os.path.exists(self.providers_file):
             raise ValueError(f"STT_PROVIDERS_FILE={self.providers_file} does not exist")
+        if self.tts_providers_file and not os.path.exists(self.tts_providers_file):
+            raise ValueError(f"TTS_PROVIDERS_FILE={self.tts_providers_file} does not exist")
 
 
 settings = Settings()

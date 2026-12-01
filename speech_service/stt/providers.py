@@ -13,11 +13,11 @@ from typing import Any, Dict, Type
 
 import numpy as np
 
-from stt_service.config import settings
-from stt_service.core.audio import int16_to_float32, resample
-from stt_service.stt.base import Send, STTProvider, StreamSession
-from stt_service.stt.loaders import resolve_model
-from stt_service.stt.types import Capabilities
+from speech_service.config import settings
+from speech_service.core.audio import int16_to_float32, resample
+from speech_service.stt.base import Send, STTProvider, StreamSession
+from speech_service.stt.loaders import resolve_model
+from speech_service.stt.types import Capabilities
 
 logger = logging.getLogger(__name__)
 
@@ -51,7 +51,7 @@ class NemotronProvider(STTProvider):
                             languages=self.options.get("languages", ["ar", "en"]))
 
     def load(self) -> None:
-        from stt_service.engines.nemotron import NemotronBackend, NemotronConfig
+        from speech_service.engines.nemotron import NemotronBackend, NemotronConfig
         o = self.options
         left, right = (int(x) for x in str(o.get("att_context", settings.att_context)).split(","))
         ref = resolve_model(self.model).ref

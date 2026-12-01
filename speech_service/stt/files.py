@@ -15,8 +15,8 @@ from typing import List, Optional, Tuple
 
 import numpy as np
 
-from stt_service.stt.base import STTProvider
-from stt_service.stt.types import Segment, Transcript
+from speech_service.stt.base import STTProvider
+from speech_service.stt.types import Segment, Transcript
 
 logger = logging.getLogger(__name__)
 
@@ -65,7 +65,7 @@ class FileTranscriber:
                   filename: Optional[str] = None) -> Transcript:
         t0 = time.time()
         total = len(audio) / SR
-        from stt_service.config import settings
+        from speech_service.config import settings
         if settings.file_split == "fixed":         # no VAD (no torch): equal pieces, cut anywhere
             step = provider.capabilities.max_chunk_s - 2 * PAD_S
             spans = [(s, min(total, s + step)) for s in np.arange(0, total, step)] if total else []

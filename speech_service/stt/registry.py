@@ -16,9 +16,9 @@ import re
 import threading
 from typing import Dict, List, Optional
 
-from stt_service.config import settings
-from stt_service.stt.base import STTProvider
-from stt_service.stt.providers import PROVIDER_TYPES
+from speech_service.config import settings
+from speech_service.stt.base import STTProvider
+from speech_service.stt.providers import PROVIDER_TYPES
 
 logger = logging.getLogger(__name__)
 ID_RE = re.compile(r"^[A-Za-z0-9_.-]{1,64}$")
